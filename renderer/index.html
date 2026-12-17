@@ -178,6 +178,12 @@
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--card-bg); border: 1px solid var(--accent-border); color: var(--text-strong); padding: 12px 22px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 2000; opacity: 0; transition: all 0.3s; box-shadow: 0 10px 30px var(--shadow); }
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
   .toast.err { border-color: var(--danger); }
+  .update-box { display: flex; flex-direction: column; gap: 10px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 10px; padding: 12px 14px; }
+  .update-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-muted); }
+  .update-row strong { color: var(--text-strong); }
+  .update-status { font-size: 12px; color: var(--text-muted); text-align: center; min-height: 16px; }
+  .update-status.err { color: var(--danger); }
+  .update-status.ok { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -204,6 +210,7 @@
   <button type="button" class="settings-close" id="settingsClose">✕</button>
   <h3>⚙ Настройки</h3>
   <p class="settings-sub">Персонализация внешнего вида</p>
+
   <div class="settings-group">
     <div class="settings-label">Тема оформления</div>
     <div class="theme-options">
@@ -212,10 +219,23 @@
       <button type="button" class="theme-option" data-theme="blue"><span class="swatch swatch-blue"></span><span><div class="theme-name">Синяя</div><div class="theme-desc">Тёмно-синий фон, акценты</div></span><span class="theme-check hidden">✓</span></button>
     </div>
   </div>
+
   <div class="settings-group">
     <div class="settings-label">Интерфейс</div>
     <div class="toggle-row"><span>Счётчик в шапке</span><div class="switch on" id="counterToggle"></div></div>
   </div>
+
+  <div class="settings-group">
+    <div class="settings-label">Обновления</div>
+    <div class="update-box">
+      <div class="update-row"><span>Версия</span><strong id="appVersion">—</strong></div>
+      <button type="button" class="btn btn-primary" id="checkUpdateBtn" style="margin-top:0;">Проверить обновления</button>
+      <div class="update-status" id="updateStatus"></div>
+      <button type="button" class="btn btn-primary hidden" id="downloadUpdateBtn">Скачать обновление</button>
+      <button type="button" class="btn btn-ghost hidden" id="openReleaseBtn">Открыть страницу релиза</button>
+    </div>
+  </div>
+
   <div class="settings-footer">BULKA © 2025</div>
 </aside>
 
@@ -331,8 +351,11 @@
   var navHome=$('navHome'), navAbout=$('navAbout'), navContacts=$('navContacts'), logoBtn=$('logoBtn');
   var uploadAdminBlock=$('uploadAdminBlock'), uploadUserBlock=$('uploadUserBlock'), uploadZone=$('uploadZone');
   var chooseFileBtn=$('chooseFileBtn'), filesList=$('filesList'), toast=$('toast');
+  var appVersionEl=$('appVersion'), checkUpdateBtn=$('checkUpdateBtn'), updateStatus=$('updateStatus');
+  var downloadUpdateBtn=$('downloadUpdateBtn'), openReleaseBtn=$('openReleaseBtn');
 
   var isLogin=true, pendingUser=null, currentCode='', timerInterval=null, timerLeft=60, currentUser=null;
+  var latestDownloadUrl=null, latestReleaseUrl=null;
 
   // ===== API =====
   async function getUsers() { return await window.bulkaAPI.users.get(); }
@@ -378,14 +401,9 @@
     await updateGlobalCounter();
     return s.byKey[key];
   }
-  async function getStatsForKey(key) {
-    var s = await getStats();
-    return s.byKey[key] || { count: 0, last: null };
-  }
+  async function getStatsForKey(key) { var s=await getStats(); return s.byKey[key]||{count:0,last:null}; }
   async function getTotalCount() { return (await getStats()).total || 0; }
-  async function updateGlobalCounter() {
-    if (globalCountEl) globalCountEl.textContent = await getTotalCount();
-  }
+  async function updateGlobalCounter() { if (globalCountEl) globalCountEl.textContent = await getTotalCount(); }
 
   // ===== Маскировка =====
   function maskEmail(email) {
@@ -641,7 +659,6 @@
       var d=new Date(st.last);
       lastLoginEl.textContent = d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
     } else lastLoginEl.textContent='—';
-    // Сохраняем «текущего» пользователя в настройках (аналог сессии)
     await saveSettings(Object.assign(await getSettings(), { currentUser: user }));
   }
 
@@ -682,6 +699,83 @@
   counterToggle.addEventListener('click', function(){
     var isOn = counterToggle.classList.contains('on');
     applyCounterVisible(!isOn);
+  });
+
+  // ===== ОБНОВЛЕНИЯ =====
+  async function loadVersion() {
+    try {
+      var v = await window.bulkaAPI.updates.currentVersion();
+      appVersionEl.textContent = 'v' + v;
+    } catch (e) { appVersionEl.textContent = '—'; }
+  }
+  loadVersion();
+
+  function cmpVersions(a, b) {
+    var pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);
+    for (var i = 0; i < Math.max(pa.length, pb.length); i++) {
+      var x = pa[i] || 0, y = pb[i] || 0;
+      if (x > y) return 1;
+      if (x < y) return -1;
+    }
+    return 0;
+  }
+
+  checkUpdateBtn.addEventListener('click', async function () {
+    updateStatus.textContent = 'Проверяем...';
+    updateStatus.className = 'update-status';
+    downloadUpdateBtn.classList.add('hidden');
+    openReleaseBtn.classList.add('hidden');
+    latestDownloadUrl = null; latestReleaseUrl = null;
+
+    var res = await window.bulkaAPI.updates.check();
+    if (!res.ok) {
+      updateStatus.textContent = 'Ошибка: ' + (res.error || 'не удалось проверить');
+      updateStatus.className = 'update-status err';
+      return;
+    }
+
+    var current = (await window.bulkaAPI.updates.currentVersion()).replace(/^v/, '');
+    var latest = res.version;
+    latestReleaseUrl = res.htmlUrl || null;
+
+    if (cmpVersions(latest, current) > 0) {
+      updateStatus.textContent = 'Доступна новая версия: v' + latest;
+      updateStatus.className = 'update-status ok';
+      if (res.downloadUrl) {
+        latestDownloadUrl = res.downloadUrl;
+        downloadUpdateBtn.classList.remove('hidden');
+        downloadUpdateBtn.textContent = 'Скачать и установить v' + latest;
+      } else {
+        updateStatus.textContent += ' (установщик не найден в релизе)';
+      }
+      if (latestReleaseUrl) openReleaseBtn.classList.remove('hidden');
+    } else {
+      updateStatus.textContent = 'У вас последняя версия (v' + current + ')';
+      updateStatus.className = 'update-status ok';
+    }
+  });
+
+  downloadUpdateBtn.addEventListener('click', async function () {
+    if (!latestDownloadUrl) return;
+    downloadUpdateBtn.disabled = true;
+    downloadUpdateBtn.textContent = 'Скачиваем...';
+    updateStatus.textContent = 'Идёт загрузка установщика...';
+    updateStatus.className = 'update-status';
+    var res = await window.bulkaAPI.updates.download(latestDownloadUrl);
+    if (res.ok) {
+      updateStatus.textContent = 'Установщик запущен. Следуйте инструкциям.';
+      updateStatus.className = 'update-status ok';
+      downloadUpdateBtn.textContent = 'Готово';
+    } else {
+      updateStatus.textContent = 'Ошибка загрузки: ' + (res.error || '');
+      updateStatus.className = 'update-status err';
+      downloadUpdateBtn.disabled = false;
+      downloadUpdateBtn.textContent = 'Попробовать снова';
+    }
+  });
+
+  openReleaseBtn.addEventListener('click', function () {
+    if (latestReleaseUrl) window.bulkaAPI.updates.openRelease(latestReleaseUrl);
   });
 
   // ===== Модерация =====
