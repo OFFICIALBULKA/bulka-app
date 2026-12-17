@@ -151,7 +151,11 @@ ipcMain.handle('chat:openImage', (e, fileName) => {
   if (fs.existsSync(full)) shell.openPath(full);
   return { ok: true };
 });
+// ===== ГОЛОСОВЫЕ КОМНАТЫ =====
+const VOICE_FILE = path.join(DATA_DIR, 'voice.json');
 
+ipcMain.handle('voice:get', () => readJson(VOICE_FILE, []));
+ipcMain.handle('voice:save', (e, rooms) => writeJson(VOICE_FILE, rooms));
 // ===== ОБНОВЛЕНИЯ =====
 ipcMain.handle('updates:currentVersion', () => app.getVersion());
 
