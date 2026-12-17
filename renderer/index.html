@@ -214,6 +214,7 @@
   <div class="header-right">
     <nav>
       <a id="navHome">Главная</a>
+      <a id="navProfile">Профиль</a>
       <a id="navAbout">О нас</a>
       <a id="navContacts">Контакты</a>
     </nav>
@@ -369,7 +370,7 @@
   var settingsBtn=$('settingsBtn'), settingsPanel=$('settingsPanel'), settingsOverlay=$('settingsOverlay'), settingsClose=$('settingsClose');
   var themeOptions=document.querySelectorAll('.theme-option'), counterToggle=$('counterToggle');
   var modPanel=$('modPanel'), modOverlay=$('modOverlay'), modClose=$('modClose'), modUserList=$('modUserList');
-  var navHome=$('navHome'), navAbout=$('navAbout'), navContacts=$('navContacts'), logoBtn=$('logoBtn');
+  var navHome=$('navHome'), navProfile=$('navProfile'), navAbout=$('navAbout'), navContacts=$('navContacts'), logoBtn=$('logoBtn');
   var uploadAdminBlock=$('uploadAdminBlock'), uploadUserBlock=$('uploadUserBlock'), uploadZone=$('uploadZone');
   var chooseFileBtn=$('chooseFileBtn'), filesList=$('filesList'), toast=$('toast');
   var appVersionEl=$('appVersion'), checkUpdateBtn=$('checkUpdateBtn'), updateStatus=$('updateStatus');
@@ -446,11 +447,13 @@
     if (card) card.classList.remove('hidden');
   }
   function setActiveNav(which) {
-    navHome.classList.remove('active'); navAbout.classList.remove('active'); navContacts.classList.remove('active');
-    if (which==='home') navHome.classList.add('active');
-    if (which==='about') navAbout.classList.add('active');
-    if (which==='contacts') navContacts.classList.add('active');
-  }
+  navHome.classList.remove('active'); navProfile.classList.remove('active');
+  navAbout.classList.remove('active'); navContacts.classList.remove('active');
+  if (which==='home') navHome.classList.add('active');
+  if (which==='profile') navProfile.classList.add('active');
+  if (which==='about') navAbout.classList.add('active');
+  if (which==='contacts') navContacts.classList.add('active');
+}
 
   // ===== Файлы =====
   function formatSize(bytes) {
@@ -535,6 +538,15 @@
     renderFiles();
   }
   navHome.addEventListener('click', openHome);
+    navProfile.addEventListener('click', function () {
+    if (currentUser) {
+      showProfile(currentUser);
+      setActiveNav('profile');
+    } else {
+      showScreen(authCard);
+      setActiveNav(null);
+    }
+  });
   logoBtn.addEventListener('click', openHome);
   navAbout.addEventListener('click', function(){ showToast('Раздел «О нас» в разработке'); setActiveNav('about'); });
   navContacts.addEventListener('click', function(){ showToast('Раздел «Контакты» в разработке'); setActiveNav('contacts'); });
@@ -663,7 +675,7 @@
   async function showProfile(user) {
     if (!user || !user.name) user = { name:'Гость', role:'Гостевой вход', email:null, verified:false };
     currentUser=user; currentProfileUser=user; emailShown=false; passShown=false;
-    showScreen(profileCard); setActiveNav(null);
+    showScreen(profileCard); setActiveNav('profile');
     profileName.textContent=user.name;
     profileRole.textContent = user.role || (user.email ? 'Пользователь' : 'Гостевой вход');
     avatar.textContent = (user.name||'?').charAt(0).toUpperCase();
