@@ -19,5 +19,10 @@ contextBridge.exposeInMainWorld('bulkaAPI', {
     delete: (id) => ipcRenderer.invoke('files:delete', id),
     download: (id) => ipcRenderer.invoke('files:download', id),
     openFolder: () => ipcRenderer.invoke('files:openFolder')
+  },
+  updates: {
+    check: () => ipcRenderer.invoke('updates:check'),
+    download: (url) => ipcRenderer.invoke('updates:download', url),
+    currentVersion: () => ipcRenderer.invoke('updates:currentVersion')
   }
 });
