@@ -30,6 +30,10 @@ contextBridge.exposeInMainWorld('bulkaAPI', {
     get: () => ipcRenderer.invoke('friends:get'),
     save: (list) => ipcRenderer.invoke('friends:save', list)
   },
+  voice: {
+    get: () => ipcRenderer.invoke('voice:get'),
+    save: (rooms) => ipcRenderer.invoke('voice:save', rooms)
+  },
   updates: {
     check: () => ipcRenderer.invoke('updates:check'),
     download: (url) => ipcRenderer.invoke('updates:download', url),
