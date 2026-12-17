@@ -32,33 +32,21 @@
     --danger: #f87171; --warn: #fbbf24; --tab-bg: #16263f; --shadow: rgba(59,130,246,0.08);
   }
 
-  html, body {
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    margin: 0;
-  }
-  body {
-    display: flex;
-    flex-direction: column;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    transition: background 0.3s, color 0.3s;
-    overflow-x: hidden;
-  }
+  html, body { background: var(--bg); color: var(--text); min-height: 100vh; margin: 0; }
+  body { display: flex; flex-direction: column; font-family: 'Segoe UI', Arial, sans-serif; transition: background 0.3s, color 0.3s; overflow-x: hidden; }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-track { background: var(--bg); }
   ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 6px; border: 2px solid var(--bg); }
   ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
   ::-webkit-scrollbar-corner { background: var(--bg); }
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid var(--border-soft); flex-wrap: wrap; gap: 12px; }
   .logo { font-size: 32px; font-weight: 900; letter-spacing: 6px; color: var(--text-strong); text-transform: uppercase; cursor: pointer; }
   .logo span { color: var(--text-muted); }
   .header-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  nav { display: flex; align-items: center; gap: 4px; }
-  nav a { color: var(--text-muted); text-decoration: none; margin-left: 20px; font-size: 14px; transition: color 0.3s; cursor: pointer; }
+  nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  nav a { color: var(--text-muted); text-decoration: none; margin-left: 18px; font-size: 14px; transition: color 0.3s; cursor: pointer; }
   nav a:hover { color: var(--text-strong); }
   nav a.active { color: var(--text-strong); font-weight: 600; }
   .global-counter { display: flex; align-items: center; gap: 8px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 12px; color: var(--text-muted); white-space: nowrap; }
@@ -98,7 +86,6 @@
 
   main { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding: 40px 20px; }
   .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 40px; width: 100%; max-width: 420px; box-shadow: 0 0 40px var(--shadow); transition: background 0.3s, border-color 0.3s; }
-
   .tabs { display: flex; gap: 6px; background: var(--tab-bg); border: 1px solid var(--border); border-radius: 10px; padding: 4px; margin-bottom: 22px; }
   .tab { flex: 1; padding: 10px; border: none; border-radius: 7px; background: transparent; color: var(--text-muted); font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.25s; }
   .tab:hover { color: var(--text-strong); }
@@ -222,6 +209,39 @@
   .contact-value { font-size: 17px; font-weight: 700; color: var(--text-strong); font-family: 'Consolas', 'Courier New', monospace; word-break: break-all; }
   .contact-note { font-size: 12px; color: var(--text-dim); text-align: center; }
 
+  /* ===== ДРУЗЬЯ И ЧАТ ===== */
+  .social-card { max-width: 900px; padding: 34px; }
+  .social-card h2 { text-align: left; font-size: 28px; margin-bottom: 6px; }
+  .social-card .home-sub { font-size: 13px; color: var(--text-dim); margin-bottom: 22px; }
+  .social-layout { display: grid; grid-template-columns: 300px 1fr; gap: 20px; min-height: 520px; }
+  .social-side { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .social-main { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; min-height: 520px; }
+  .social-title { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px; }
+  .social-input-row { display: flex; gap: 8px; }
+  .social-input-row input { flex: 1; padding: 10px 12px; background: var(--card-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--text-strong); font-size: 13px; outline: none; }
+  .social-input-row button { padding: 10px 14px; border-radius: 8px; border: none; background: var(--btn-primary-bg); color: var(--btn-primary-text); font-weight: 600; cursor: pointer; font-size: 13px; }
+  .social-list { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-height: 260px; }
+  .social-user { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 9px; background: var(--card-bg); border: 1px solid var(--border); }
+  .social-user.active { border-color: var(--accent); }
+  .social-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--tab-bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--text-strong); flex-shrink: 0; }
+  .social-user-info { flex: 1; min-width: 0; }
+  .social-user-name { font-size: 13px; font-weight: 700; color: var(--text-strong); }
+  .social-user-sub { font-size: 11px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chat-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .chat-tab { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .chat-tab.active { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: transparent; }
+  .chat-messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 10px 4px; max-height: 380px; }
+  .chat-msg { max-width: 78%; padding: 10px 12px; border-radius: 12px; background: var(--card-bg); border: 1px solid var(--border); font-size: 13px; color: var(--text); }
+  .chat-msg.mine { align-self: flex-end; background: var(--accent-bg); border-color: var(--accent-border); color: var(--text-strong); }
+  .chat-msg-meta { font-size: 10px; color: var(--text-muted); margin-bottom: 4px; }
+  .chat-msg-img { max-width: 220px; max-height: 180px; border-radius: 8px; cursor: pointer; display: block; margin-top: 6px; border: 1px solid var(--border); }
+  .chat-input-row { display: flex; gap: 8px; margin-top: 12px; }
+  .chat-input-row input { flex: 1; padding: 12px 14px; background: var(--card-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--text-strong); font-size: 14px; outline: none; }
+  .chat-input-row button { padding: 12px 16px; border-radius: 8px; border: none; background: var(--btn-primary-bg); color: var(--btn-primary-text); font-weight: 600; cursor: pointer; font-size: 13px; }
+  .chat-input-row .photo-btn { background: transparent; color: var(--text-strong); border: 1px solid var(--btn-ghost-border); }
+  .friend-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .friend-actions .mini-btn { flex: none; min-width: 64px; }
+
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--card-bg); border: 1px solid var(--accent-border); color: var(--text-strong); padding: 12px 22px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 2000; opacity: 0; transition: all 0.3s; box-shadow: 0 10px 30px var(--shadow); }
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
   .toast.err { border-color: var(--danger); }
@@ -255,10 +275,7 @@
     box-shadow: 0 4px 24px rgba(90, 160, 255, 0.12);
   }
   body.winter-mode .logo { text-shadow: 0 0 18px rgba(140, 200, 255, 0.45); }
-  body.winter-mode .card {
-    box-shadow: 0 0 50px rgba(100, 170, 255, 0.10), inset 0 1px 0 rgba(200, 230, 255, 0.06);
-    border-color: rgba(120, 180, 255, 0.18);
-  }
+  body.winter-mode .card { box-shadow: 0 0 50px rgba(100, 170, 255, 0.10), inset 0 1px 0 rgba(200, 230, 255, 0.06); border-color: rgba(120, 180, 255, 0.18); }
   #snowLayer { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
   .snowflake { position: absolute; top: -10vh; color: rgba(255, 255, 255, 0.85); user-select: none; animation-name: snowFall; animation-timing-function: linear; animation-iteration-count: infinite; filter: drop-shadow(0 0 4px rgba(160, 210, 255, 0.7)); }
   body.theme-light .snowflake { color: rgba(120, 160, 220, 0.85); }
@@ -278,12 +295,15 @@
   }
   body.winter-mode main, body.winter-mode header, body.winter-mode footer { position: relative; z-index: 1; }
 
+  @media (max-width: 820px) {
+    .social-layout { grid-template-columns: 1fr; }
+  }
   @media (max-width: 560px) {
     header { padding: 16px 20px; }
     .logo { font-size: 24px; letter-spacing: 4px; }
     nav a { margin-left: 12px; font-size: 13px; }
     .card { padding: 28px 22px; }
-    .home-card, .contacts-card { padding: 24px 18px; }
+    .home-card, .contacts-card, .social-card { padding: 24px 18px; }
     .settings-panel { width: 280px; }
     .mod-panel { width: 320px; }
   }
@@ -298,6 +318,8 @@
   <div class="header-right">
     <nav>
       <a id="navHome">Главная</a>
+      <a id="navFriends">Друзья</a>
+      <a id="navChat">Чат</a>
       <a id="navProfile">Профиль</a>
       <a id="navAbout">О нас</a>
       <a id="navContacts">Контакты</a>
@@ -433,6 +455,68 @@
     <div class="files-list" id="filesList"></div>
   </div>
 
+  <!-- ===== Друзья ===== -->
+  <div class="card social-card hidden" id="friendsCard">
+    <h2>Друзья</h2>
+    <p class="home-sub">Добавляйте пользователей по email и общайтесь в личном чате.</p>
+    <div class="social-layout">
+      <div class="social-side">
+        <div class="social-title">Добавить в друзья</div>
+        <div class="social-input-row">
+          <input type="text" id="friendEmailInput" placeholder="email или имя">
+          <button type="button" id="addFriendBtn">Добавить</button>
+        </div>
+        <div class="social-title" style="margin-top:8px;">Мои друзья</div>
+        <div class="social-list" id="friendsList"></div>
+        <div class="social-title" style="margin-top:8px;">Входящие заявки</div>
+        <div class="social-list" id="incomingList"></div>
+        <div class="social-title" style="margin-top:8px;">Исходящие заявки</div>
+        <div class="social-list" id="outgoingList"></div>
+      </div>
+      <div class="social-main">
+        <div class="chat-tabs">
+          <button type="button" class="chat-tab active" id="chatTabGlobal">Общий чат</button>
+          <button type="button" class="chat-tab" id="chatTabPrivate">Личные сообщения</button>
+        </div>
+        <div class="chat-messages" id="friendsChatMessages"></div>
+        <div class="chat-input-row">
+          <input type="text" id="friendsChatInput" placeholder="Написать сообщение...">
+          <button type="button" class="photo-btn" id="friendsPhotoBtn" title="Отправить фото">📷</button>
+          <button type="button" id="friendsSendBtn">Отправить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Чат ===== -->
+  <div class="card social-card hidden" id="chatCard">
+    <h2>Чат</h2>
+    <p class="home-sub">Общий чат и личные сообщения с друзьями.</p>
+    <div class="social-layout">
+      <div class="social-side">
+        <div class="social-title">Общий чат</div>
+        <div class="social-user" id="chatGlobalRow">
+          <div class="social-avatar">🌐</div>
+          <div class="social-user-info">
+            <div class="social-user-name">Общий чат</div>
+            <div class="social-user-sub">Все пользователи</div>
+          </div>
+        </div>
+        <div class="social-title" style="margin-top:8px;">Личные чаты</div>
+        <div class="social-list" id="chatFriendsList"></div>
+      </div>
+      <div class="social-main">
+        <div class="social-title" id="chatCurrentTitle">Общий чат</div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Написать сообщение...">
+          <button type="button" class="photo-btn" id="chatPhotoBtn" title="Отправить фото">📷</button>
+          <button type="button" id="chatSendBtn">Отправить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== Контакты ===== -->
   <div class="card contacts-card hidden" id="contactsCard">
     <h2>Контакты</h2>
@@ -474,7 +558,7 @@
   function isModerator(user) { return !!user && (user.role === 'moderator' || isOwner(user)); }
   function isAdminUser(user) { return isOwner(user) || isModerator(user); }
 
-  var authCard=$('authCard'), verifyCard=$('verifyCard'), profileCard=$('profileCard'), homeCard=$('homeCard'), contactsCard=$('contactsCard');
+  var authCard=$('authCard'), verifyCard=$('verifyCard'), profileCard=$('profileCard'), homeCard=$('homeCard'), contactsCard=$('contactsCard'), friendsCard=$('friendsCard'), chatCard=$('chatCard');
   var copyDiscordBtn=$('copyDiscordBtn');
 
   var formTitle=$('formTitle'), formSub=$('formSub'), authForm=$('authForm');
@@ -492,15 +576,24 @@
   var settingsBtn=$('settingsBtn'), settingsPanel=$('settingsPanel'), settingsOverlay=$('settingsOverlay'), settingsClose=$('settingsClose');
   var themeOptions=document.querySelectorAll('.theme-option'), counterToggle=$('counterToggle'), winterToggle=$('winterToggle');
   var modPanel=$('modPanel'), modOverlay=$('modOverlay'), modClose=$('modClose'), modUserList=$('modUserList');
-  var navHome=$('navHome'), navProfile=$('navProfile'), navAbout=$('navAbout'), navContacts=$('navContacts'), logoBtn=$('logoBtn');
+  var navHome=$('navHome'), navProfile=$('navProfile'), navAbout=$('navAbout'), navContacts=$('navContacts'), navFriends=$('navFriends'), navChat=$('navChat'), logoBtn=$('logoBtn');
   var uploadAdminBlock=$('uploadAdminBlock'), uploadUserBlock=$('uploadUserBlock'), uploadZone=$('uploadZone');
   var chooseFileBtn=$('chooseFileBtn'), filesList=$('filesList'), toast=$('toast');
   var appVersionEl=$('appVersion'), checkUpdateBtn=$('checkUpdateBtn'), updateStatus=$('updateStatus');
   var downloadUpdateBtn=$('downloadUpdateBtn'), openReleaseBtn=$('openReleaseBtn');
 
+  var friendEmailInput=$('friendEmailInput'), addFriendBtn=$('addFriendBtn');
+  var friendsListEl=$('friendsList'), incomingListEl=$('incomingList'), outgoingListEl=$('outgoingList');
+  var friendsChatMessages=$('friendsChatMessages'), friendsChatInput=$('friendsChatInput'), friendsSendBtn=$('friendsSendBtn'), friendsPhotoBtn=$('friendsPhotoBtn');
+  var chatTabGlobal=$('chatTabGlobal'), chatTabPrivate=$('chatTabPrivate');
+  var chatGlobalRow=$('chatGlobalRow'), chatFriendsList=$('chatFriendsList');
+  var chatCurrentTitle=$('chatCurrentTitle'), chatMessages=$('chatMessages'), chatInput=$('chatInput'), chatSendBtn=$('chatSendBtn'), chatPhotoBtn=$('chatPhotoBtn');
+
   var isLogin=true, pendingUser=null, currentCode='', timerInterval=null, timerLeft=60, currentUser=null;
   var latestDownloadUrl=null, latestReleaseUrl=null;
   var _settingsCache = {};
+  var chatTarget = 'global'; // 'global' или email друга
+  var chatMode = 'global';   // 'global' или 'private' на вкладке Друзья
 
   // ===== API =====
   async function getUsers() { return await window.bulkaAPI.users.get(); }
@@ -516,6 +609,11 @@
   async function getSettings() { return (await window.bulkaAPI.settings.get()) || {}; }
   async function saveSettings(s) { _settingsCache = s; return await window.bulkaAPI.settings.save(s); }
   function getSettingsSync() { return _settingsCache || {}; }
+
+  async function getChat() { return await window.bulkaAPI.chat.get(); }
+  async function saveChat(m) { return await window.bulkaAPI.chat.save(m); }
+  async function getFriends() { return await window.bulkaAPI.friends.get(); }
+  async function saveFriends(list) { return await window.bulkaAPI.friends.save(list); }
 
   async function findUserByEmail(email) {
     var users = await getUsers();
@@ -565,7 +663,7 @@
   }
 
   // ===== Экраны =====
-  var SCREENS = ['authCard','verifyCard','profileCard','homeCard','contactsCard'];
+  var SCREENS = ['authCard','verifyCard','profileCard','homeCard','contactsCard','friendsCard','chatCard'];
   function showScreen(card) {
     for (var i=0;i<SCREENS.length;i++) { var el=$(SCREENS[i]); if (el) el.classList.add('hidden'); }
     if (card) card.classList.remove('hidden');
@@ -573,10 +671,13 @@
   function setActiveNav(which) {
     navHome.classList.remove('active'); navProfile.classList.remove('active');
     navAbout.classList.remove('active'); navContacts.classList.remove('active');
+    navFriends.classList.remove('active'); navChat.classList.remove('active');
     if (which==='home') navHome.classList.add('active');
     if (which==='profile') navProfile.classList.add('active');
     if (which==='about') navAbout.classList.add('active');
     if (which==='contacts') navContacts.classList.add('active');
+    if (which==='friends') navFriends.classList.add('active');
+    if (which==='chat') navChat.classList.add('active');
   }
 
   // ===== Файлы =====
@@ -935,6 +1036,272 @@
       setWinter(!isOn);
     });
   }
+
+  // ===== ДРУЗЬЯ =====
+  function friendKey(a, b) {
+    return [a.toLowerCase(), b.toLowerCase()].sort().join('|');
+  }
+
+  async function renderFriends() {
+    if (!currentUser || !currentUser.email) return;
+    var myEmail = currentUser.email;
+    var friends = await getFriends();
+    var users = await getUsers();
+
+    var accepted = friends.filter(function(f){ return f.status === 'accepted' && (f.from === myEmail || f.to === myEmail); });
+    var incoming = friends.filter(function(f){ return f.status === 'pending' && f.to === myEmail; });
+    var outgoing = friends.filter(function(f){ return f.status === 'pending' && f.from === myEmail; });
+
+    function userNameByEmail(email) {
+      for (var i=0;i<users.length;i++) if (users[i].email && users[i].email.toLowerCase()===email.toLowerCase()) return users[i].name || email;
+      return email;
+    }
+
+    friendsListEl.innerHTML = '';
+    if (!accepted.length) {
+      friendsListEl.innerHTML = '<div class="empty-note" style="padding:10px;">Пока нет друзей</div>';
+    } else {
+      accepted.forEach(function(f){
+        var other = f.from === myEmail ? f.to : f.from;
+        var row = document.createElement('div'); row.className = 'social-user';
+        var av = document.createElement('div'); av.className = 'social-avatar'; av.textContent = userNameByEmail(other).charAt(0).toUpperCase();
+        var info = document.createElement('div'); info.className = 'social-user-info';
+        info.innerHTML = '<div class="social-user-name">' + userNameByEmail(other) + '</div><div class="social-user-sub">' + other + '</div>';
+        var btn = document.createElement('button'); btn.type='button'; btn.className='mini-btn unban'; btn.textContent='Написать';
+        btn.addEventListener('click', function(){ openChatWith(other); });
+        row.appendChild(av); row.appendChild(info); row.appendChild(btn);
+        friendsListEl.appendChild(row);
+      });
+    }
+
+    incomingListEl.innerHTML = '';
+    if (!incoming.length) incomingListEl.innerHTML = '<div class="empty-note" style="padding:10px;">Нет заявок</div>';
+    else incoming.forEach(function(f){
+      var row = document.createElement('div'); row.className='social-user';
+      row.innerHTML = '<div class="social-user-info"><div class="social-user-name">'+userNameByEmail(f.from)+'</div><div class="social-user-sub">'+f.from+'</div></div>';
+      var acc = document.createElement('button'); acc.type='button'; acc.className='mini-btn unban'; acc.textContent='Принять';
+      acc.addEventListener('click', async function(){ await acceptFriend(f); });
+      var dec = document.createElement('button'); dec.type='button'; dec.className='mini-btn ban'; dec.textContent='Отклонить';
+      dec.addEventListener('click', async function(){ await declineFriend(f); });
+      var box = document.createElement('div'); box.className='friend-actions'; box.appendChild(acc); box.appendChild(dec);
+      row.appendChild(box); incomingListEl.appendChild(row);
+    });
+
+    outgoingListEl.innerHTML = '';
+    if (!outgoing.length) outgoingListEl.innerHTML = '<div class="empty-note" style="padding:10px;">Нет заявок</div>';
+    else outgoing.forEach(function(f){
+      var row = document.createElement('div'); row.className='social-user';
+      row.innerHTML = '<div class="social-user-info"><div class="social-user-name">'+userNameByEmail(f.to)+'</div><div class="social-user-sub">Ожидает ответа</div></div>';
+      outgoingListEl.appendChild(row);
+    });
+  }
+
+  async function addFriendByEmail() {
+    if (!currentUser || !currentUser.email) { showToast('Войдите в аккаунт', true); return; }
+    var q = friendEmailInput.value.trim();
+    if (!q) return;
+    var users = await getUsers();
+    var target = null;
+    for (var i=0;i<users.length;i++) {
+      if ((users[i].email && users[i].email.toLowerCase()===q.toLowerCase()) || (users[i].name && users[i].name.toLowerCase()===q.toLowerCase())) { target = users[i]; break; }
+    }
+    if (!target) { showToast('Пользователь не найден', true); return; }
+    if (target.email.toLowerCase() === currentUser.email.toLowerCase()) { showToast('Нельзя добавить себя', true); return; }
+    var friends = await getFriends();
+    var exists = friends.find(function(f){
+      return (f.from===currentUser.email && f.to===target.email) || (f.from===target.email && f.to===currentUser.email);
+    });
+    if (exists) { showToast('Заявка уже существует'); return; }
+    friends.push({ from: currentUser.email, to: target.email, status: 'pending', date: new Date().toISOString() });
+    await saveFriends(friends);
+    friendEmailInput.value = '';
+    showToast('Заявка отправлена');
+    renderFriends();
+  }
+
+  async function acceptFriend(f) {
+    var friends = await getFriends();
+    for (var i=0;i<friends.length;i++) {
+      if (friends[i].from===f.from && friends[i].to===f.to) { friends[i].status='accepted'; break; }
+    }
+    await saveFriends(friends);
+    showToast('Теперь вы друзья');
+    renderFriends();
+    renderChatFriends();
+  }
+
+  async function declineFriend(f) {
+    var friends = await getFriends();
+    friends = friends.filter(function(x){ return !(x.from===f.from && x.to===f.to); });
+    await saveFriends(friends);
+    showToast('Заявка отклонена');
+    renderFriends();
+  }
+
+  addFriendBtn.addEventListener('click', addFriendByEmail);
+  navFriends.addEventListener('click', function(){
+    if (!currentUser || !currentUser.email) { showToast('Войдите в аккаунт, чтобы пользоваться друзьями', true); return; }
+    showScreen(friendsCard); setActiveNav('friends');
+    renderFriends();
+    renderChatListForFriends();
+  });
+
+  // ===== ЧАТ =====
+  async function renderChatMessages(target) {
+    var box = target === 'friendsChat' ? friendsChatMessages : chatMessages;
+    if (!box) return;
+    var all = await getChat();
+    var myEmail = currentUser && currentUser.email ? currentUser.email : 'guest';
+    var filtered = all.filter(function(m){
+      if (target === 'global' || target === 'friendsChat') return m.to === 'global';
+      // личный чат: между myEmail и target
+      return (m.from===myEmail && m.to===target) || (m.from===target && m.to===myEmail);
+    });
+    box.innerHTML = '';
+    if (!filtered.length) {
+      box.innerHTML = '<div class="empty-note">Сообщений пока нет</div>';
+      return;
+    }
+    filtered.forEach(function(m){
+      var d = document.createElement('div');
+      d.className = 'chat-msg' + (m.from === myEmail ? ' mine' : '');
+      var meta = document.createElement('div'); meta.className='chat-msg-meta';
+      meta.textContent = (m.authorName || m.from) + ' • ' + new Date(m.date).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+      d.appendChild(meta);
+      if (m.text) {
+        var t = document.createElement('div'); t.textContent = m.text; d.appendChild(t);
+      }
+      if (m.photo) {
+        var img = document.createElement('div');
+        img.className = 'chat-msg-img';
+        img.style.width = '180px'; img.style.height = '120px';
+        img.style.display = 'flex'; img.style.alignItems = 'center'; img.style.justifyContent = 'center';
+        img.style.background = 'var(--tab-bg)';
+        img.style.borderRadius = '8px'; img.style.cursor = 'pointer';
+        img.textContent = '📷 Открыть фото';
+        img.title = m.photo;
+        img.addEventListener('click', function(){ window.bulkaAPI.chat.openImage(m.photo); });
+        d.appendChild(img);
+      }
+      box.appendChild(d);
+    });
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function sendChatMessage(target, text) {
+    if (!currentUser) { showToast('Войдите, чтобы писать в чат', true); return; }
+    var myEmail = currentUser.email || 'guest';
+    var all = await getChat();
+    all.push({
+      id: Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+      from: myEmail,
+      authorName: currentUser.name || 'Гость',
+      to: target === 'global' ? 'global' : target,
+      text: text || '',
+      date: new Date().toISOString()
+    });
+    await saveChat(all);
+    await renderChatMessages(target === 'global' ? 'global' : target);
+    if (target === 'global' && friendsChatMessages) await renderChatMessages('friendsChat');
+  }
+
+  async function sendChatPhoto(target) {
+    if (!currentUser) { showToast('Войдите, чтобы отправлять фото', true); return; }
+    var res = await window.bulkaAPI.chat.chooseAndSendPhoto();
+    if (!res || !res.ok) return;
+    var myEmail = currentUser.email || 'guest';
+    var all = await getChat();
+    all.push({
+      id: Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+      from: myEmail,
+      authorName: currentUser.name || 'Гость',
+      to: target === 'global' ? 'global' : target,
+      text: '',
+      photo: res.fileName,
+      date: new Date().toISOString()
+    });
+    await saveChat(all);
+    await renderChatMessages(target === 'global' ? 'global' : target);
+    if (target === 'global' && friendsChatMessages) await renderChatMessages('friendsChat');
+    showToast('Фото отправлено');
+  }
+
+  // ===== Чат: общий экран =====
+  function openChatWith(email) {
+    chatTarget = email || 'global';
+    showScreen(chatCard); setActiveNav('chat');
+    chatCurrentTitle.textContent = chatTarget === 'global' ? 'Общий чат' : 'Чат с ' + chatTarget;
+    chatTabGlobal.classList.toggle('active', chatTarget === 'global');
+    chatTabPrivate.classList.toggle('active', chatTarget !== 'global');
+    renderChatList();
+    renderChatMessages(chatTarget);
+  }
+
+  async function renderChatList() {
+    if (!currentUser || !currentUser.email) return;
+    var myEmail = currentUser.email;
+    var friends = await getFriends();
+    var users = await getUsers();
+    var accepted = friends.filter(function(f){ return f.status === 'accepted' && (f.from === myEmail || f.to === myEmail); });
+
+    chatFriendsList.innerHTML = '';
+    if (!accepted.length) {
+      chatFriendsList.innerHTML = '<div class="empty-note" style="padding:10px;">Нет друзей для личного чата</div>';
+    } else {
+      accepted.forEach(function(f){
+        var other = f.from === myEmail ? f.to : f.from;
+        var row = document.createElement('div'); row.className='social-user' + (chatTarget===other?' active':'');
+        var av = document.createElement('div'); av.className='social-avatar'; av.textContent = other.charAt(0).toUpperCase();
+        var info = document.createElement('div'); info.className='social-user-info';
+        info.innerHTML = '<div class="social-user-name">'+other+'</div><div class="social-user-sub">Личный чат</div>';
+        row.appendChild(av); row.appendChild(info);
+        row.addEventListener('click', function(){ openChatWith(other); });
+        chatFriendsList.appendChild(row);
+      });
+    }
+    chatGlobalRow.classList.toggle('active', chatTarget === 'global');
+  }
+
+  chatGlobalRow.addEventListener('click', function(){ openChatWith('global'); });
+  chatTabGlobal.addEventListener('click', function(){ openChatWith('global'); });
+  chatTabPrivate.addEventListener('click', function(){
+    if (!currentUser || !currentUser.email) { showToast('Войдите в аккаунт', true); return; }
+    chatTarget = 'private';
+    chatCurrentTitle.textContent = 'Личные сообщения';
+    chatTabPrivate.classList.add('active'); chatTabGlobal.classList.remove('active');
+    renderChatList();
+    renderChatMessages('global'); // временно общий
+    showToast('Выберите друга в списке слева');
+  });
+
+  chatSendBtn.addEventListener('click', function(){
+    var text = chatInput.value.trim();
+    if (!text) return;
+    chatInput.value = '';
+    sendChatMessage(chatTarget === 'private' ? 'global' : chatTarget, text);
+  });
+  chatInput.addEventListener('keydown', function(e){ if (e.key==='Enter') { chatSendBtn.click(); } });
+  chatPhotoBtn.addEventListener('click', function(){
+    sendChatPhoto(chatTarget === 'private' ? 'global' : chatTarget);
+  });
+
+  // ===== Чат внутри «Друзья» =====
+  function renderChatListForFriends() {
+    renderChatMessages('friendsChat');
+  }
+  friendsSendBtn.addEventListener('click', function(){
+    var text = friendsChatInput.value.trim();
+    if (!text) return;
+    friendsChatInput.value = '';
+    sendChatMessage('global', text);
+  });
+  friendsChatInput.addEventListener('keydown', function(e){ if (e.key==='Enter') { friendsSendBtn.click(); } });
+  friendsPhotoBtn.addEventListener('click', function(){ sendChatPhoto('global'); });
+
+  navChat.addEventListener('click', function(){
+    if (!currentUser || !currentUser.email) { showToast('Войдите в аккаунт, чтобы пользоваться чатом', true); return; }
+    openChatWith('global');
+  });
 
   // ===== ОБНОВЛЕНИЯ =====
   async function loadVersion() {
