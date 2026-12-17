@@ -232,6 +232,52 @@
   .update-status.err { color: var(--danger); }
   .update-status.ok { color: var(--accent); }
 
+  /* ===== ЗИМА ===== */
+  body.winter-mode {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(120, 180, 255, 0.18), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(180, 220, 255, 0.10), transparent 70%),
+      linear-gradient(180deg, #050a14 0%, #0a1628 45%, #0d1f3a 100%);
+  }
+  body.theme-light.winter-mode {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(180, 215, 255, 0.55), transparent 70%),
+      linear-gradient(180deg, #eaf3ff 0%, #dce9fb 60%, #cfe0f7 100%);
+  }
+  body.theme-blue.winter-mode {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(90, 170, 255, 0.25), transparent 70%),
+      linear-gradient(180deg, #071226 0%, #0c2040 50%, #102b55 100%);
+  }
+  body.winter-mode header {
+    background: linear-gradient(180deg, rgba(120,180,255,0.10), transparent);
+    border-bottom: 1px solid rgba(140, 200, 255, 0.25);
+    box-shadow: 0 4px 24px rgba(90, 160, 255, 0.12);
+  }
+  body.winter-mode .logo { text-shadow: 0 0 18px rgba(140, 200, 255, 0.45); }
+  body.winter-mode .card {
+    box-shadow: 0 0 50px rgba(100, 170, 255, 0.10), inset 0 1px 0 rgba(200, 230, 255, 0.06);
+    border-color: rgba(120, 180, 255, 0.18);
+  }
+  #snowLayer { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+  .snowflake { position: absolute; top: -10vh; color: rgba(255, 255, 255, 0.85); user-select: none; animation-name: snowFall; animation-timing-function: linear; animation-iteration-count: infinite; filter: drop-shadow(0 0 4px rgba(160, 210, 255, 0.7)); }
+  body.theme-light .snowflake { color: rgba(120, 160, 220, 0.85); }
+  @keyframes snowFall {
+    0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translate3d(var(--drift, 20px), 110vh, 0) rotate(360deg); opacity: 0; }
+  }
+  body.winter-mode::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(160, 210, 255, 0.06) 0, transparent 35%),
+      radial-gradient(circle at 85% 80%, rgba(160, 210, 255, 0.06) 0, transparent 35%);
+    pointer-events: none; z-index: 0;
+  }
+  body.winter-mode main, body.winter-mode header, body.winter-mode footer { position: relative; z-index: 1; }
+
   @media (max-width: 560px) {
     header { padding: 16px 20px; }
     .logo { font-size: 24px; letter-spacing: 4px; }
@@ -244,6 +290,8 @@
 </style>
 </head>
 <body>
+
+<div id="snowLayer"></div>
 
 <header>
   <div class="logo" id="logoBtn">BUL<span>KA</span></div>
@@ -281,6 +329,11 @@
   <div class="settings-group">
     <div class="settings-label">Интерфейс</div>
     <div class="toggle-row"><span>Счётчик в шапке</span><div class="switch on" id="counterToggle"></div></div>
+  </div>
+
+  <div class="settings-group">
+    <div class="settings-label">Атмосфера</div>
+    <div class="toggle-row"><span>❄ Зимняя тема и снег</span><div class="switch" id="winterToggle"></div></div>
   </div>
 
   <div class="settings-group">
@@ -437,7 +490,7 @@
   var accountBox=$('accountBox'), emailValue=$('emailValue'), passValue=$('passValue');
   var emailEye=$('emailEye'), passEye=$('passEye');
   var settingsBtn=$('settingsBtn'), settingsPanel=$('settingsPanel'), settingsOverlay=$('settingsOverlay'), settingsClose=$('settingsClose');
-  var themeOptions=document.querySelectorAll('.theme-option'), counterToggle=$('counterToggle');
+  var themeOptions=document.querySelectorAll('.theme-option'), counterToggle=$('counterToggle'), winterToggle=$('winterToggle');
   var modPanel=$('modPanel'), modOverlay=$('modOverlay'), modClose=$('modClose'), modUserList=$('modUserList');
   var navHome=$('navHome'), navProfile=$('navProfile'), navAbout=$('navAbout'), navContacts=$('navContacts'), logoBtn=$('logoBtn');
   var uploadAdminBlock=$('uploadAdminBlock'), uploadUserBlock=$('uploadUserBlock'), uploadZone=$('uploadZone');
@@ -447,6 +500,7 @@
 
   var isLogin=true, pendingUser=null, currentCode='', timerInterval=null, timerLeft=60, currentUser=null;
   var latestDownloadUrl=null, latestReleaseUrl=null;
+  var _settingsCache = {};
 
   // ===== API =====
   async function getUsers() { return await window.bulkaAPI.users.get(); }
@@ -460,7 +514,8 @@
   }
   async function saveStats(s) { return await window.bulkaAPI.stats.save(s); }
   async function getSettings() { return (await window.bulkaAPI.settings.get()) || {}; }
-  async function saveSettings(s) { return await window.bulkaAPI.settings.save(s); }
+  async function saveSettings(s) { _settingsCache = s; return await window.bulkaAPI.settings.save(s); }
+  function getSettingsSync() { return _settingsCache || {}; }
 
   async function findUserByEmail(email) {
     var users = await getUsers();
@@ -798,12 +853,12 @@
       var d=new Date(st.last);
       lastLoginEl.textContent = d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
     } else lastLoginEl.textContent='—';
-    await saveSettings(Object.assign(await getSettings(), { currentUser: user }));
+    await saveSettings(Object.assign({}, getSettingsSync(), { currentUser: user }));
   }
 
   logoutBtn.addEventListener('click', async function(){
     currentUser=null; currentProfileUser=null;
-    var s = await getSettings(); delete s.currentUser; await saveSettings(s);
+    var s = Object.assign({}, getSettingsSync()); delete s.currentUser; await saveSettings(s);
     showScreen(authCard); setActiveNav(null); authForm.reset(); errorMsg.textContent='';
     stopTimer(); setMode(true); closeModPanel();
   });
@@ -824,7 +879,7 @@
       if (opt.getAttribute('data-theme')===theme) { opt.classList.add('active'); if (check) check.classList.remove('hidden'); }
       else { opt.classList.remove('active'); if (check) check.classList.add('hidden'); }
     }
-    await saveSettings(Object.assign(await getSettings(), { theme: theme || 'dark' }));
+    await saveSettings(Object.assign({}, getSettingsSync(), { theme: theme || 'dark' }));
   }
   for (var ti=0;ti<themeOptions.length;ti++) {
     (function(opt){ opt.addEventListener('click', function(){ applyTheme(opt.getAttribute('data-theme')); }); })(themeOptions[ti]);
@@ -833,12 +888,53 @@
   async function applyCounterVisible(visible) {
     if (globalCounter) { if (visible) globalCounter.classList.remove('hidden'); else globalCounter.classList.add('hidden'); }
     if (counterToggle) { if (visible) counterToggle.classList.add('on'); else counterToggle.classList.remove('on'); }
-    await saveSettings(Object.assign(await getSettings(), { counterVisible: visible }));
+    await saveSettings(Object.assign({}, getSettingsSync(), { counterVisible: visible }));
   }
   counterToggle.addEventListener('click', function(){
     var isOn = counterToggle.classList.contains('on');
     applyCounterVisible(!isOn);
   });
+
+  // ===== ЗИМА И СНЕГ =====
+  var snowLayer = $('snowLayer');
+  function createSnow(count) {
+    if (!snowLayer) return;
+    snowLayer.innerHTML = '';
+    for (var i = 0; i < count; i++) {
+      var s = document.createElement('div');
+      s.className = 'snowflake';
+      var size = Math.random() * 14 + 6;
+      var left = Math.random() * 100;
+      var dur  = Math.random() * 10 + 8;
+      var delay = Math.random() * 10;
+      var drift = (Math.random() * 120 - 60).toFixed(0);
+      s.style.left = left + 'vw';
+      s.style.fontSize = size + 'px';
+      s.style.animationDuration = dur + 's';
+      s.style.animationDelay = '-' + delay + 's';
+      s.style.setProperty('--drift', drift + 'px');
+      s.textContent = Math.random() < 0.5 ? '❄' : '❅';
+      snowLayer.appendChild(s);
+    }
+  }
+  function setWinter(enabled) {
+    if (enabled) {
+      document.body.classList.add('winter-mode');
+      createSnow(55);
+      if (winterToggle) winterToggle.classList.add('on');
+    } else {
+      document.body.classList.remove('winter-mode');
+      if (snowLayer) snowLayer.innerHTML = '';
+      if (winterToggle) winterToggle.classList.remove('on');
+    }
+    saveSettings(Object.assign({}, getSettingsSync(), { winter: !!enabled }));
+  }
+  if (winterToggle) {
+    winterToggle.addEventListener('click', function () {
+      var isOn = winterToggle.classList.contains('on');
+      setWinter(!isOn);
+    });
+  }
 
   // ===== ОБНОВЛЕНИЯ =====
   async function loadVersion() {
@@ -993,14 +1089,17 @@
     await updateGlobalCounter();
     setMode(true);
     var s = await getSettings();
+    _settingsCache = s;
     await applyTheme(s.theme || 'dark');
     await applyCounterVisible(s.counterVisible !== false);
+    setWinter(s.winter !== false);
+
     if (s.currentUser && s.currentUser.name) {
       var cur = s.currentUser;
       if (cur.email) {
         var fresh = await findUserByEmail(cur.email);
         if (fresh) {
-          if (fresh.banned || fresh.muted) { var st=await getSettings(); delete st.currentUser; await saveSettings(st); return; }
+          if (fresh.banned || fresh.muted) { var st=Object.assign({}, getSettingsSync()); delete st.currentUser; await saveSettings(st); return; }
           cur = fresh;
         }
       }
