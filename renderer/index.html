@@ -132,7 +132,10 @@
 
   .logo { font-size: 16px; font-weight: 800; letter-spacing: .5px; color: var(--text-strong); cursor: pointer; display:flex; align-items:center; gap:10px; }
   .logo-mark { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, #ef4444, #f97316); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:900; color:#fff; }
-  .logo span { color: var(--text-muted); font-weight: 700; }
+  .logo span.logo-text {
+  color: var(--text-strong);
+  font-weight: 800;
+  letter-spacing: 1px;
 
   nav { display:flex; align-items:center; gap: 6px; flex-wrap: wrap; }
   nav a {
@@ -397,7 +400,7 @@
 
 <div class="topbar-wrap">
   <header>
-    <div class="logo" id="logoBtn"><div class="logo-mark">B</div>BUL<span>KA</span></div>
+    <div class="logo" id="logoBtn"><div class="logo-mark">B</div><span class="logo-text">BULKA</span></div>
 
     <nav>
       <a id="navHome">🏠 Главная</a>
