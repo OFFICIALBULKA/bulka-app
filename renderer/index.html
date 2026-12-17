@@ -32,7 +32,28 @@
     --danger: #f87171; --warn: #fbbf24; --tab-bg: #16263f; --shadow: rgba(59,130,246,0.08);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; }
+    html, body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    margin: 0;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 6px;
+    border: 2px solid var(--bg);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+  ::-webkit-scrollbar-corner { background: var(--bg); }
   header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid var(--border-soft); flex-wrap: wrap; gap: 12px; }
   .logo { font-size: 32px; font-weight: 900; letter-spacing: 6px; color: var(--text-strong); text-transform: uppercase; cursor: pointer; }
   .logo span { color: var(--text-muted); }
