@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>BULKA — Desktop</title>
+<style>
+  :root {
+    --bg: #000; --card-bg: #0a0a0a; --border: #1f1f1f; --border-soft: #1a1a1a;
+    --text: #e0e0e0; --text-strong: #fff; --text-muted: #777; --text-dim: #555;
+    --input-bg: #111; --input-border: #222; --input-placeholder: #444;
+    --btn-primary-bg: #fff; --btn-primary-text: #000; --btn-primary-hover: #ccc;
+    --btn-ghost-text: #aaa; --btn-ghost-border: #2a2a2a; --btn-ghost-hover-bg: #111;
+    --accent: #4dff88; --accent-bg: #0d2818; --accent-border: #1a4a2e;
+    --danger: #ff4d4d; --warn: #ffb020; --tab-bg: #111; --shadow: rgba(255,255,255,0.03);
+  }
+  body.theme-light {
+    --bg: #f5f5f7; --card-bg: #ffffff; --border: #e0e0e3; --border-soft: #ececef;
+    --text: #222; --text-strong: #000; --text-muted: #888; --text-dim: #aaa;
+    --input-bg: #f7f7f9; --input-border: #d8d8dc; --input-placeholder: #aaa;
+    --btn-primary-bg: #000; --btn-primary-text: #fff; --btn-primary-hover: #333;
+    --btn-ghost-text: #555; --btn-ghost-border: #d0d0d4; --btn-ghost-hover-bg: #f0f0f2;
+    --accent: #16a34a; --accent-bg: #dcfce7; --accent-border: #86efac;
+    --danger: #dc2626; --warn: #b45309; --tab-bg: #f0f0f2; --shadow: rgba(0,0,0,0.06);
+  }
+  body.theme-blue {
+    --bg: #0a1424; --card-bg: #101d33; --border: #1e3352; --border-soft: #182a45;
+    --text: #dbe7f5; --text-strong: #fff; --text-muted: #8aa4c4; --text-dim: #5f7896;
+    --input-bg: #16263f; --input-border: #26456e; --input-placeholder: #5f7896;
+    --btn-primary-bg: #3b82f6; --btn-primary-text: #fff; --btn-primary-hover: #2563eb;
+    --btn-ghost-text: #9db8d8; --btn-ghost-border: #26456e; --btn-ghost-hover-bg: #16263f;
+    --accent: #38bdf8; --accent-bg: #082f49; --accent-border: #075985;
+    --danger: #f87171; --warn: #fbbf24; --tab-bg: #16263f; --shadow: rgba(59,130,246,0.08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid var(--border-soft); flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 32px; font-weight: 900; letter-spacing: 6px; color: var(--text-strong); text-transform: uppercase; cursor: pointer; }
+  .logo span { color: var(--text-muted); }
+  .header-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  nav { display: flex; align-items: center; gap: 4px; }
+  nav a { color: var(--text-muted); text-decoration: none; margin-left: 20px; font-size: 14px; transition: color 0.3s; cursor: pointer; }
+  nav a:hover { color: var(--text-strong); }
+  nav a.active { color: var(--text-strong); font-weight: 600; }
+  .global-counter { display: flex; align-items: center; gap: 8px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  .global-counter .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .global-counter strong { color: var(--text-strong); font-size: 14px; font-weight: 800; }
+  .icon-btn { width: 38px; height: 38px; border-radius: 10px; background: var(--card-bg); border: 1px solid var(--border); color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: all 0.2s; }
+  .icon-btn:hover { color: var(--text-strong); border-color: var(--text-muted); transform: rotate(45deg); }
+  .icon-btn.active { color: var(--accent); border-color: var(--accent); transform: rotate(90deg); }
+  .settings-panel { position: fixed; top: 0; right: 0; height: 100vh; width: 320px; background: var(--card-bg); border-left: 1px solid var(--border); padding: 26px 22px; z-index: 1000; transform: translateX(100%); transition: transform 0.3s ease; box-shadow: -10px 0 40px var(--shadow); overflow-y: auto; }
+  .settings-panel.open { transform: translateX(0); }
+  .settings-panel h3 { font-size: 18px; color: var(--text-strong); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+  .settings-panel .settings-sub { font-size: 12px; color: var(--text-dim); margin-bottom: 22px; }
+  .settings-close { position: absolute; top: 18px; right: 18px; background: transparent; border: none; color: var(--text-muted); font-size: 22px; cursor: pointer; line-height: 1; }
+  .settings-close:hover { color: var(--text-strong); }
+  .settings-group { margin-bottom: 24px; }
+  .settings-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+  .theme-options { display: flex; flex-direction: column; gap: 10px; }
+  .theme-option { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: var(--input-bg); border: 2px solid var(--input-border); cursor: pointer; transition: all 0.2s; text-align: left; color: var(--text); font-size: 14px; }
+  .theme-option:hover { border-color: var(--text-muted); }
+  .theme-option.active { border-color: var(--accent); }
+  .theme-option .swatch { width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; border: 1px solid var(--border); }
+  .swatch-dark { background: linear-gradient(135deg, #000 50%, #333 50%); }
+  .swatch-light { background: linear-gradient(135deg, #fff 50%, #e0e0e3 50%); }
+  .swatch-blue { background: linear-gradient(135deg, #0a1424 50%, #3b82f6 50%); }
+  .theme-option .theme-name { font-weight: 600; color: var(--text-strong); }
+  .theme-option .theme-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .theme-option .theme-check { margin-left: auto; color: var(--accent); font-size: 16px; }
+  .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 10px; background: var(--input-bg); border: 1px solid var(--input-border); font-size: 14px; color: var(--text); }
+  .switch { position: relative; width: 46px; height: 26px; background: var(--input-border); border-radius: 20px; cursor: pointer; transition: background 0.25s; flex-shrink: 0; }
+  .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--text-strong); transition: transform 0.25s; }
+  .switch.on { background: var(--accent); }
+  .switch.on::after { transform: translateX(20px); }
+  .settings-footer { font-size: 11px; color: var(--text-dim); text-align: center; margin-top: 30px; }
+  .settings-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 999; opacity: 0; visibility: hidden; transition: opacity 0.3s; }
+  .settings-overlay.open { opacity: 1; visibility: visible; }
+  main { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding: 40px 20px; }
+  .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 40px; width: 100%; max-width: 420px; box-shadow: 0 0 40px var(--shadow); transition: background 0.3s, border-color 0.3s; }
+  .tabs { display: flex; gap: 6px; background: var(--tab-bg); border: 1px solid var(--border); border-radius: 10px; padding: 4px; margin-bottom: 22px; }
+  .tab { flex: 1; padding: 10px; border: none; border-radius: 7px; background: transparent; color: var(--text-muted); font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.25s; }
+  .tab:hover { color: var(--text-strong); }
+  .tab.active { background: var(--btn-primary-bg); color: var(--btn-primary-text); }
+  .card h2 { font-size: 24px; margin-bottom: 8px; color: var(--text-strong); text-align: center; }
+  .card p.sub { text-align: center; color: var(--text-dim); font-size: 13px; margin-bottom: 30px; }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+  .field input { width: 100%; padding: 12px 14px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--text-strong); font-size: 14px; outline: none; transition: border-color 0.3s, box-shadow 0.3s; }
+  .field input::placeholder { color: var(--input-placeholder); }
+  .field input:focus { border-color: var(--text-muted); box-shadow: 0 0 0 3px var(--shadow); }
+  .btn { width: 100%; padding: 13px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.3s, transform 0.1s; margin-top: 6px; }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--btn-primary-bg); color: var(--btn-primary-text); }
+  .btn-primary:hover { background: var(--btn-primary-hover); }
+  .btn-ghost { background: transparent; color: var(--btn-ghost-text); border: 1px solid var(--btn-ghost-border); }
+  .btn-ghost:hover { background: var(--btn-ghost-hover-bg); color: var(--text-strong); border-color: var(--text-muted); }
+  .divider { display: flex; align-items: center; text-align: center; color: var(--text-dim); font-size: 12px; margin: 22px 0; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .divider span { padding: 0 12px; }
+  .error { color: var(--danger); font-size: 13px; text-align: center; margin-top: 12px; min-height: 18px; }
+  .hidden { display: none !important; }
+  .code-inputs { display: flex; gap: 10px; justify-content: center; margin: 20px 0; }
+  .code-inputs input { width: 48px; height: 56px; text-align: center; font-size: 22px; font-weight: 700; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--text-strong); outline: none; }
+  .code-inputs input:focus { border-color: var(--text-strong); box-shadow: 0 0 0 3px var(--shadow); }
+  .demo-code { background: var(--input-bg); border: 1px dashed var(--input-border); border-radius: 8px; padding: 12px; text-align: center; font-size: 13px; color: var(--text-muted); margin-bottom: 15px; }
+  .demo-code strong { color: var(--text-strong); font-size: 20px; letter-spacing: 4px; display: block; margin-top: 6px; }
+  .timer { text-align: center; font-size: 12px; color: var(--text-dim); margin-top: 14px; }
+  .timer a { color: var(--text-strong); cursor: pointer; text-decoration: none; }
+  .profile { text-align: center; }
+  .avatar { width: 70px; height: 70px; border-radius: 50%; background: var(--input-bg); border: 1px solid var(--input-border); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: var(--text-strong); margin: 0 auto 18px; }
+  .profile h2 { margin-bottom: 6px; }
+  .profile .role { font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+  .badge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 20px; background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); margin-bottom: 18px; }
+  .badge-admin { background: #3b1d0d; color: #ffb020; border: 1px solid #6b3410; }
+  .account-box { text-align: left; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
+  .account-box .acc-title { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+  .acc-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border-soft); }
+  .acc-row:last-child { border-bottom: none; }
+  .acc-row .acc-label { font-size: 12px; color: var(--text-muted); min-width: 70px; }
+  .acc-row .acc-value { flex: 1; font-size: 14px; color: var(--text-strong); font-weight: 600; word-break: break-all; text-align: right; margin-right: 10px; font-family: 'Consolas', 'Courier New', monospace; }
+  .acc-row .acc-value.masked { color: var(--text-muted); letter-spacing: 1px; }
+  .eye-btn { background: transparent; border: 1px solid var(--btn-ghost-border); border-radius: 6px; color: var(--text-muted); width: 34px; height: 30px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: all 0.2s; flex-shrink: 0; }
+  .eye-btn:hover { color: var(--text-strong); border-color: var(--text-muted); background: var(--tab-bg); }
+  .eye-btn.shown { color: var(--accent); border-color: var(--accent-border); }
+  .stats { display: flex; flex-direction: column; gap: 8px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 10px; padding: 14px 16px; margin-bottom: 22px; text-align: left; }
+  .stats-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-muted); }
+  .stats-row strong { color: var(--text-strong); font-weight: 700; }
+  .stats-row .count { font-size: 18px; color: var(--text-strong); font-weight: 800; letter-spacing: 1px; }
+  .stats-sep { height: 1px; background: var(--border-soft); margin: 4px 0; }
+  footer { text-align: center; padding: 20px; font-size: 12px; color: var(--text-dim); border-top: 1px solid var(--border-soft); }
+  .mod-panel { position: fixed; top: 0; right: 0; height: 100vh; width: 420px; max-width: 100vw; background: var(--card-bg); border-left: 1px solid var(--border); padding: 26px 22px; z-index: 1100; transform: translateX(100%); transition: transform 0.3s ease; box-shadow: -10px 0 40px var(--shadow); overflow-y: auto; }
+  .mod-panel.open { transform: translateX(0); }
+  .mod-panel h3 { font-size: 18px; color: var(--text-strong); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+  .mod-panel .mod-sub { font-size: 12px; color: var(--text-dim); margin-bottom: 20px; }
+  .mod-close { position: absolute; top: 18px; right: 18px; background: transparent; border: none; color: var(--text-muted); font-size: 22px; cursor: pointer; line-height: 1; }
+  .mod-close:hover { color: var(--text-strong); }
+  .mod-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1099; opacity: 0; visibility: hidden; transition: opacity 0.3s; }
+  .mod-overlay.open { opacity: 1; visibility: visible; }
+  .user-item { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  .user-item .user-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .user-item .user-name { font-size: 15px; font-weight: 700; color: var(--text-strong); }
+  .user-item .user-email { font-size: 12px; color: var(--text-muted); word-break: break-all; }
+  .user-item .user-status { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .status-badge { font-size: 10px; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+  .status-badge.ok { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+  .status-badge.banned { background: #3b0d0d; color: #ff6b6b; border: 1px solid #6b1a1a; }
+  .status-badge.muted { background: #3b2a0d; color: #ffb020; border: 1px solid #6b4a1a; }
+  .status-badge.admin { background: #3b1d0d; color: #ffb020; border: 1px solid #6b3410; }
+  .user-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mini-btn { flex: 1; min-width: 80px; padding: 8px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid var(--btn-ghost-border); background: transparent; color: var(--btn-ghost-text); transition: all 0.2s; }
+  .mini-btn:hover { color: var(--text-strong); border-color: var(--text-muted); background: var(--tab-bg); }
+  .mini-btn.ban { border-color: #6b1a1a; color: #ff6b6b; }
+  .mini-btn.ban:hover { background: #3b0d0d; }
+  .mini-btn.mute { border-color: #6b4a1a; color: #ffb020; }
+  .mini-btn.mute:hover { background: #3b2a0d; }
+  .mini-btn.unban { border-color: var(--accent-border); color: var(--accent); }
+  .mini-btn.unban:hover { background: var(--accent-bg); }
+  .empty-note { text-align: center; color: var(--text-dim); font-size: 13px; padding: 30px 10px; }
+  .home-card { max-width: 820px; padding: 36px; }
+  .home-card h2 { text-align: left; font-size: 28px; margin-bottom: 6px; }
+  .home-card .home-sub { font-size: 13px; color: var(--text-dim); margin-bottom: 26px; }
+  .upload-zone { border: 2px dashed var(--input-border); border-radius: 12px; padding: 26px; text-align: center; margin-bottom: 26px; background: var(--input-bg); transition: border-color 0.2s; }
+  .upload-zone .uz-icon { font-size: 34px; margin-bottom: 8px; }
+  .upload-zone .uz-title { font-size: 15px; color: var(--text-strong); font-weight: 600; margin-bottom: 4px; }
+  .upload-zone .uz-hint { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; }
+  .upload-zone .uz-btn { display: inline-block; padding: 10px 22px; border-radius: 8px; background: var(--btn-primary-bg); color: var(--btn-primary-text); font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .upload-zone .uz-btn:hover { background: var(--btn-primary-hover); }
+  .upload-zone .uz-note { font-size: 11px; color: var(--text-dim); margin-top: 12px; }
+  .files-list { display: flex; flex-direction: column; gap: 10px; }
+  .file-item { display: flex; align-items: center; gap: 14px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 10px; padding: 14px 16px; transition: border-color 0.2s; }
+  .file-item:hover { border-color: var(--text-muted); }
+  .file-icon { width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0; background: var(--tab-bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .file-info { flex: 1; min-width: 0; }
+  .file-name { font-size: 14px; font-weight: 600; color: var(--text-strong); word-break: break-all; }
+  .file-meta { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+  .file-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .file-actions .mini-btn { flex: none; min-width: 74px; }
+  .admin-only-note { text-align: center; font-size: 13px; color: var(--text-muted); background: var(--input-bg); border: 1px dashed var(--input-border); border-radius: 10px; padding: 18px; margin-bottom: 26px; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--card-bg); border: 1px solid var(--accent-border); color: var(--text-strong); padding: 12px 22px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 2000; opacity: 0; transition: all 0.3s; box-shadow: 0 10px 30px var(--shadow); }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  .toast.err { border-color: var(--danger); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" id="logoBtn">BUL<span>KA</span></div>
+  <div class="header-right">
+    <nav>
+      <a id="navHome">Главная</a>
+      <a id="navAbout">О нас</a>
+      <a id="navContacts">Контакты</a>
+    </nav>
+    <div class="global-counter" id="globalCounter">
+      <span class="dot"></span>
+      <span>Заходов:</span>
+      <strong id="globalCount">0</strong>
+    </div>
+    <button type="button" class="icon-btn" id="settingsBtn" title="Настройки">⚙</button>
+  </div>
+</header>
+
+<div class="settings-overlay" id="settingsOverlay"></div>
+<aside class="settings-panel" id="settingsPanel">
+  <button type="button" class="settings-close" id="settingsClose">✕</button>
+  <h3>⚙ Настройки</h3>
+  <p class="settings-sub">Персонализация внешнего вида</p>
+  <div class="settings-group">
+    <div class="settings-label">Тема оформления</div>
+    <div class="theme-options">
+      <button type="button" class="theme-option" data-theme="dark"><span class="swatch swatch-dark"></span><span><div class="theme-name">Тёмная</div><div class="theme-desc">Чёрный фон, белый текст</div></span><span class="theme-check hidden">✓</span></button>
+      <button type="button" class="theme-option" data-theme="light"><span class="swatch swatch-light"></span><span><div class="theme-name">Светлая</div><div class="theme-desc">Белый фон, тёмный текст</div></span><span class="theme-check hidden">✓</span></button>
+      <button type="button" class="theme-option" data-theme="blue"><span class="swatch swatch-blue"></span><span><div class="theme-name">Синяя</div><div class="theme-desc">Тёмно-синий фон, акценты</div></span><span class="theme-check hidden">✓</span></button>
+    </div>
+  </div>
+  <div class="settings-group">
+    <div class="settings-label">Интерфейс</div>
+    <div class="toggle-row"><span>Счётчик в шапке</span><div class="switch on" id="counterToggle"></div></div>
+  </div>
+  <div class="settings-footer">BULKA © 2025</div>
+</aside>
+
+<main>
+  <div class="card" id="authCard">
+    <div class="tabs">
+      <button type="button" class="tab active" id="tabLogin">Вход</button>
+      <button type="button" class="tab" id="tabRegister">Регистрация</button>
+    </div>
+    <h2 id="formTitle">Вход</h2>
+    <p class="sub" id="formSub">Войдите в свой аккаунт BULKA</p>
+    <form id="authForm" autocomplete="off" novalidate>
+      <div class="field reg-field" style="display:none;"><label>Имя</label><input type="text" id="nameInput" placeholder="Ваше имя"></div>
+      <div class="field"><label>Email</label><input type="email" id="emailInput" placeholder="you@example.com"></div>
+      <div class="field"><label>Пароль</label><input type="password" id="passInput" placeholder="••••••••"></div>
+      <div class="field reg-field" style="display:none;"><label>Подтвердите пароль</label><input type="password" id="pass2Input" placeholder="••••••••"></div>
+      <button type="submit" class="btn btn-primary" id="submitBtn">Войти</button>
+    </form>
+    <div class="divider"><span>или</span></div>
+    <button type="button" class="btn btn-ghost" id="guestBtn">Войти как гость</button>
+    <div class="error" id="errorMsg"></div>
+  </div>
+
+  <div class="card hidden" id="verifyCard">
+    <h2>Подтверждение почты</h2>
+    <p class="sub">Мы отправили 6-значный код на <span id="verifyEmail" style="color:var(--text-strong);"></span></p>
+    <div class="demo-code">Демо-режим: код показан здесь<strong id="demoCode">------</strong></div>
+    <div class="code-inputs" id="codeInputs">
+      <input type="text" maxlength="1" inputmode="numeric"><input type="text" maxlength="1" inputmode="numeric"><input type="text" maxlength="1" inputmode="numeric"><input type="text" maxlength="1" inputmode="numeric"><input type="text" maxlength="1" inputmode="numeric"><input type="text" maxlength="1" inputmode="numeric">
+    </div>
+    <button type="button" class="btn btn-primary" id="verifyBtn">Подтвердить</button>
+    <div class="error" id="verifyError"></div>
+    <div class="timer" id="timerBlock">Отправить код повторно через <span id="timer">60</span> сек</div>
+    <div style="text-align:center;font-size:13px;color:var(--text-muted);margin-top:22px;">Неверная почта? <a id="changeEmail" style="color:var(--text-strong);cursor:pointer;text-decoration:none;">Назад</a></div>
+  </div>
+
+  <div class="card profile hidden" id="profileCard">
+    <div class="avatar" id="avatar">?</div>
+    <h2 id="profileName">Гость</h2>
+    <div class="role" id="profileRole">Гостевой вход</div>
+    <div class="badge hidden" id="verifiedBadge">✓ Почта подтверждена</div>
+    <div class="badge badge-admin hidden" id="adminBadge">★ Администратор</div>
+    <div class="account-box hidden" id="accountBox">
+      <div class="acc-title">Данные аккаунта</div>
+      <div class="acc-row"><span class="acc-label">Почта</span><span class="acc-value masked" id="emailValue">—</span><button type="button" class="eye-btn" id="emailEye">👁</button></div>
+      <div class="acc-row"><span class="acc-label">Пароль</span><span class="acc-value masked" id="passValue">••••••••</span><button type="button" class="eye-btn" id="passEye">👁</button></div>
+    </div>
+    <div class="stats" id="statsBlock">
+      <div class="stats-row"><span>Заходов в этот аккаунт</span><span class="count" id="loginCount">0</span></div>
+      <div class="stats-row"><span>Всего заходов на сайте</span><span class="count" id="totalCount">0</span></div>
+      <div class="stats-sep"></div>
+      <div class="stats-row"><span>Последний вход</span><strong id="lastLogin">—</strong></div>
+    </div>
+    <button type="button" class="btn btn-primary hidden" id="modBtn" style="margin-bottom:10px;">🛡 Панель модерации</button>
+    <button type="button" class="btn btn-ghost" id="logoutBtn">Выйти</button>
+  </div>
+
+  <div class="card home-card hidden" id="homeCard">
+    <h2>Главная</h2>
+    <p class="home-sub">Файлы сайта BULKA. Загружать могут только администраторы.</p>
+    <div id="uploadAdminBlock" class="hidden">
+      <div class="upload-zone" id="uploadZone">
+        <div class="uz-icon">📤</div>
+        <div class="uz-title">Загрузить файл</div>
+        <div class="uz-hint">Нажмите кнопку — откроется диалог выбора файла</div>
+        <button type="button" class="uz-btn" id="chooseFileBtn">Выбрать файл</button>
+        <div class="uz-note">Без ограничения по размеру. Файл копируется на диск.</div>
+      </div>
+    </div>
+    <div id="uploadUserBlock" class="admin-only-note">
+      Загружать файлы могут только администраторы. Вы можете просматривать и скачивать файлы.
+    </div>
+    <div class="files-list" id="filesList"></div>
+  </div>
+</main>
+
+<footer>© 2025 BULKA — все права защищены</footer>
+
+<div class="mod-overlay" id="modOverlay"></div>
+<aside class="mod-panel" id="modPanel">
+  <button type="button" class="mod-close" id="modClose">✕</button>
+  <h3>🛡 Панель модерации</h3>
+  <p class="mod-sub">Управление пользователями: бан и мут</p>
+  <div id="modUserList"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var ADMIN_EMAIL = 'top047892@gmail.com';
+  function $(id) { return document.getElementById(id); }
+  function isAdminEmail(email) { return !!email && email.toLowerCase() === ADMIN_EMAIL.toLowerCase(); }
+
+  var authCard=$('authCard'), verifyCard=$('verifyCard'), profileCard=$('profileCard'), homeCard=$('homeCard');
+  var formTitle=$('formTitle'), formSub=$('formSub'), authForm=$('authForm');
+  var nameInput=$('nameInput'), emailInput=$('emailInput'), passInput=$('passInput'), pass2Input=$('pass2Input');
+  var submitBtn=$('submitBtn'), guestBtn=$('guestBtn'), errorMsg=$('errorMsg');
+  var tabLogin=$('tabLogin'), tabRegister=$('tabRegister'), regFields=document.querySelectorAll('.reg-field');
+  var verifyEmail=$('verifyEmail'), demoCode=$('demoCode'), codeInputs=$('codeInputs');
+  var verifyBtn=$('verifyBtn'), verifyError=$('verifyError'), timerBlock=$('timerBlock'), timerSpan=$('timer'), changeEmail=$('changeEmail');
+  var profileName=$('profileName'), profileRole=$('profileRole'), verifiedBadge=$('verifiedBadge'), adminBadge=$('adminBadge');
+  var avatar=$('avatar'), logoutBtn=$('logoutBtn'), modBtn=$('modBtn');
+  var loginCountEl=$('loginCount'), totalCountEl=$('totalCount'), lastLoginEl=$('lastLogin');
+  var globalCountEl=$('globalCount'), globalCounter=$('globalCounter');
+  var accountBox=$('accountBox'), emailValue=$('emailValue'), passValue=$('passValue');
+  var emailEye=$('emailEye'), passEye=$('passEye');
+  var settingsBtn=$('settingsBtn'), settingsPanel=$('settingsPanel'), settingsOverlay=$('settingsOverlay'), settingsClose=$('settingsClose');
+  var themeOptions=document.querySelectorAll('.theme-option'), counterToggle=$('counterToggle');
+  var modPanel=$('modPanel'), modOverlay=$('modOverlay'), modClose=$('modClose'), modUserList=$('modUserList');
+  var navHome=$('navHome'), navAbout=$('navAbout'), navContacts=$('navContacts'), logoBtn=$('logoBtn');
+  var uploadAdminBlock=$('uploadAdminBlock'), uploadUserBlock=$('uploadUserBlock'), uploadZone=$('uploadZone');
+  var chooseFileBtn=$('chooseFileBtn'), filesList=$('filesList'), toast=$('toast');
+
+  var isLogin=true, pendingUser=null, currentCode='', timerInterval=null, timerLeft=60, currentUser=null;
+
+  // ===== API =====
+  async function getUsers() { return await window.bulkaAPI.users.get(); }
+  async function saveUsers(u) { return await window.bulkaAPI.users.save(u); }
+  async function getStats() {
+    var s = await window.bulkaAPI.stats.get();
+    if (!s || typeof s !== 'object') s = {};
+    if (typeof s.total !== 'number') s.total = 0;
+    if (!s.byKey || typeof s.byKey !== 'object') s.byKey = {};
+    return s;
+  }
+  async function saveStats(s) { return await window.bulkaAPI.stats.save(s); }
+  async function getSettings() { return (await window.bulkaAPI.settings.get()) || {}; }
+  async function saveSettings(s) { return await window.bulkaAPI.settings.save(s); }
+
+  async function findUserByEmail(email) {
+    var users = await getUsers();
+    for (var i=0;i<users.length;i++) {
+      if (users[i].email && users[i].email.toLowerCase()===email.toLowerCase()) return users[i];
+    }
+    return null;
+  }
+  async function updateUser(email, patch) {
+    var users = await getUsers();
+    for (var i=0;i<users.length;i++) {
+      if (users[i].email && users[i].email.toLowerCase()===email.toLowerCase()) {
+        for (var k in patch) if (patch.hasOwnProperty(k)) users[i][k]=patch[k];
+        await saveUsers(users);
+        return users[i];
+      }
+    }
+    return null;
+  }
+
+  // ===== Счётчик =====
+  async function registerLogin(key) {
+    var s = await getStats();
+    s.total = (s.total || 0) + 1;
+    if (!s.byKey[key]) s.byKey[key] = { count: 0, last: null };
+    s.byKey[key].count = (s.byKey[key].count || 0) + 1;
+    s.byKey[key].last = new Date().toISOString();
+    await saveStats(s);
+    await updateGlobalCounter();
+    return s.byKey[key];
+  }
+  async function getStatsForKey(key) {
+    var s = await getStats();
+    return s.byKey[key] || { count: 0, last: null };
+  }
+  async function getTotalCount() { return (await getStats()).total || 0; }
+  async function updateGlobalCounter() {
+    if (globalCountEl) globalCountEl.textContent = await getTotalCount();
+  }
+
+  // ===== Маскировка =====
+  function maskEmail(email) {
+    if (!email || email.indexOf('@')===-1) return '—';
+    var p=email.split('@'), n=p[0], d=p[1];
+    if (n.length<=1) return n+'***@'+d;
+    return n.charAt(0)+'***@'+d;
+  }
+  function maskPassword(pass) {
+    if (!pass) return '••••••••';
+    var len = Math.min(Math.max(pass.length, 8), 12);
+    return new Array(len+1).join('•');
+  }
+
+  // ===== Экраны =====
+  var SCREENS = ['authCard','verifyCard','profileCard','homeCard'];
+  function showScreen(card) {
+    for (var i=0;i<SCREENS.length;i++) { var el=$(SCREENS[i]); if (el) el.classList.add('hidden'); }
+    if (card) card.classList.remove('hidden');
+  }
+  function setActiveNav(which) {
+    navHome.classList.remove('active'); navAbout.classList.remove('active'); navContacts.classList.remove('active');
+    if (which==='home') navHome.classList.add('active');
+    if (which==='about') navAbout.classList.add('active');
+    if (which==='contacts') navContacts.classList.add('active');
+  }
+
+  // ===== Файлы =====
+  function formatSize(bytes) {
+    if (bytes < 1024) return bytes + ' Б';
+    if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' КБ';
+    if (bytes < 1024*1024*1024) return (bytes/(1024*1024)).toFixed(2) + ' МБ';
+    return (bytes/(1024*1024*1024)).toFixed(2) + ' ГБ';
+  }
+  function fileIconByName(name) {
+    var ext = (name.split('.').pop() || '').toLowerCase();
+    if (['png','jpg','jpeg','gif','webp','bmp','svg'].indexOf(ext)!==-1) return '🖼';
+    if (['mp4','webm','mov','avi','mkv'].indexOf(ext)!==-1) return '🎬';
+    if (['mp3','wav','ogg','flac'].indexOf(ext)!==-1) return '🎵';
+    if (['zip','rar','7z','tar','gz'].indexOf(ext)!==-1) return '🗜';
+    if (['pdf'].indexOf(ext)!==-1) return '📕';
+    if (['doc','docx','rtf','odt'].indexOf(ext)!==-1) return '📄';
+    if (['xls','xlsx','csv','ods'].indexOf(ext)!==-1) return '📊';
+    if (['txt','md','log'].indexOf(ext)!==-1) return '📝';
+    if (['exe','msi','apk','bat','sh'].indexOf(ext)!==-1) return '⚙';
+    return '📁';
+  }
+  function showToast(msg, isError) {
+    toast.textContent = msg;
+    toast.className = 'toast show' + (isError ? ' err' : '');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toast.className = 'toast' + (isError ? ' err' : ''); }, 2800);
+  }
+
+  async function renderFiles() {
+    filesList.innerHTML = '';
+    var files = await window.bulkaAPI.files.list();
+    if (!files.length) {
+      var empty=document.createElement('div'); empty.className='empty-note'; empty.textContent='Файлов пока нет.';
+      filesList.appendChild(empty); return;
+    }
+    for (var i=files.length-1;i>=0;i--) {
+      (function(f){
+        var item=document.createElement('div'); item.className='file-item';
+        var icon=document.createElement('div'); icon.className='file-icon'; icon.textContent=fileIconByName(f.name); item.appendChild(icon);
+        var info=document.createElement('div'); info.className='file-info';
+        var nameEl=document.createElement('div'); nameEl.className='file-name'; nameEl.textContent=f.name;
+        var metaEl=document.createElement('div'); metaEl.className='file-meta';
+        var d = f.date ? new Date(f.date).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '';
+        metaEl.textContent = formatSize(f.size||0) + ' • ' + d;
+        info.appendChild(nameEl); info.appendChild(metaEl); item.appendChild(info);
+        var actions=document.createElement('div'); actions.className='file-actions';
+
+        var dlBtn=document.createElement('button'); dlBtn.type='button'; dlBtn.className='mini-btn unban'; dlBtn.textContent='Скачать';
+        dlBtn.addEventListener('click', async function(){
+          var res = await window.bulkaAPI.files.download(f.id);
+          if (res && res.ok) showToast('Сохранено: ' + res.path);
+          else if (!res.canceled) showToast('Ошибка скачивания', true);
+        });
+        actions.appendChild(dlBtn);
+
+        if (currentUser && isAdminEmail(currentUser.email)) {
+          var delBtn=document.createElement('button'); delBtn.type='button'; delBtn.className='mini-btn ban'; delBtn.textContent='Удалить';
+          delBtn.addEventListener('click', async function(){
+            var res = await window.bulkaAPI.files.delete(f.id);
+            if (res && res.ok) { showToast('Файл удалён'); renderFiles(); }
+            else showToast('Ошибка удаления', true);
+          });
+          actions.appendChild(delBtn);
+        }
+        item.appendChild(actions); filesList.appendChild(item);
+      })(files[i]);
+    }
+  }
+
+  chooseFileBtn.addEventListener('click', async function () {
+    if (!currentUser || !isAdminEmail(currentUser.email)) { showToast('Только администратор может загружать файлы', true); return; }
+    var res = await window.bulkaAPI.files.chooseAndUpload();
+    if (res && res.ok) { showToast('Файл загружен: ' + res.entry.name); renderFiles(); }
+    else if (res && !res.canceled) showToast('Ошибка загрузки: ' + (res.error||''), true);
+  });
+
+  function openHome() {
+    showScreen(homeCard); setActiveNav('home');
+    var admin = currentUser && isAdminEmail(currentUser.email);
+    if (admin) { uploadAdminBlock.classList.remove('hidden'); uploadUserBlock.classList.add('hidden'); }
+    else { uploadAdminBlock.classList.add('hidden'); uploadUserBlock.classList.remove('hidden'); }
+    renderFiles();
+  }
+  navHome.addEventListener('click', openHome);
+  logoBtn.addEventListener('click', openHome);
+  navAbout.addEventListener('click', function(){ showToast('Раздел «О нас» в разработке'); setActiveNav('about'); });
+  navContacts.addEventListener('click', function(){ showToast('Раздел «Контакты» в разработке'); setActiveNav('contacts'); });
+
+  // ===== Режим формы =====
+  function setMode(login) {
+    isLogin = login; errorMsg.textContent = '';
+    if (isLogin) {
+      tabLogin.classList.add('active'); tabRegister.classList.remove('active');
+      formTitle.textContent='Вход'; formSub.textContent='Войдите в свой аккаунт BULKA'; submitBtn.textContent='Войти';
+      for (var i=0;i<regFields.length;i++) regFields[i].style.display='none';
+    } else {
+      tabRegister.classList.add('active'); tabLogin.classList.remove('active');
+      formTitle.textContent='Регистрация'; formSub.textContent='Создайте новый аккаунт BULKA'; submitBtn.textContent='Зарегистрироваться';
+      for (var j=0;j<regFields.length;j++) regFields[j].style.display='block';
+    }
+  }
+  tabLogin.addEventListener('click', function(){ setMode(true); });
+  tabRegister.addEventListener('click', function(){ setMode(false); });
+
+  // ===== Отправка формы =====
+  authForm.addEventListener('submit', async function (e) {
+    e.preventDefault(); errorMsg.textContent='';
+    var email=emailInput.value.trim(), pass=passInput.value.trim(), name=nameInput.value.trim(), pass2=pass2Input.value.trim();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errorMsg.textContent='Введите корректный email'; return; }
+    if (pass.length<4) { errorMsg.textContent='Пароль должен быть не менее 4 символов'; return; }
+
+    if (isLogin) {
+      var user = await findUserByEmail(email);
+      if (!user || user.pass !== pass) { errorMsg.textContent='Неверный email или пароль'; return; }
+      if (user.banned) { errorMsg.textContent='Вы забанены администратором. Вход невозможен.'; return; }
+      if (user.muted) { errorMsg.textContent='Вы в муте. Обратитесь к администратору.'; return; }
+      if (!user.verified) { startVerification(user); return; }
+      await registerLogin(user.email);
+      showProfile(user);
+    } else {
+      if (!name) { errorMsg.textContent='Введите имя'; return; }
+      if (pass !== pass2) { errorMsg.textContent='Пароли не совпадают'; return; }
+      if (await findUserByEmail(email)) { errorMsg.textContent='Пользователь с такой почтой уже существует'; return; }
+      var newUser = { name:name, email:email, pass:pass, verified:false, banned:false, muted:false };
+      var users = await getUsers(); users.push(newUser); await saveUsers(users);
+      startVerification(newUser);
+    }
+  });
+
+  // ===== Гость =====
+  guestBtn.addEventListener('click', async function () {
+    try {
+      errorMsg.textContent=''; stopTimer();
+      await registerLogin('guest');
+      showProfile({ name:'Гость', role:'Гостевой вход', email:null, verified:false });
+    } catch (e) { errorMsg.textContent='Ошибка гостевого входа: ' + e.message; }
+  });
+
+  // ===== Верификация =====
+  function startVerification(user) {
+    pendingUser=user; currentCode=String(Math.floor(100000+Math.random()*900000));
+    showScreen(verifyCard); verifyEmail.textContent=user.email; demoCode.textContent=currentCode;
+    var inputs=codeInputs.querySelectorAll('input');
+    for (var i=0;i<inputs.length;i++) inputs[i].value='';
+    inputs[0].focus(); verifyError.textContent=''; startTimer();
+  }
+  var codeInputArr = codeInputs.querySelectorAll('input');
+  for (var ci=0;ci<codeInputArr.length;ci++) {
+    (function(input, idx){
+      input.addEventListener('input', function(){
+        input.value = input.value.replace(/\D/g,'');
+        if (input.value && idx<codeInputArr.length-1) codeInputArr[idx+1].focus();
+      });
+      input.addEventListener('keydown', function(e){
+        if (e.key==='Backspace' && !input.value && idx>0) codeInputArr[idx-1].focus();
+      });
+    })(codeInputArr[ci], ci);
+  }
+  verifyBtn.addEventListener('click', async function(){
+    var entered=''; for (var i=0;i<codeInputArr.length;i++) entered += codeInputArr[i].value;
+    verifyError.textContent='';
+    if (entered.length!==6) { verifyError.textContent='Введите все 6 цифр кода'; return; }
+    if (entered!==currentCode) { verifyError.textContent='Неверный код. Попробуйте ещё раз'; return; }
+    await updateUser(pendingUser.email, { verified:true, name: pendingUser.name });
+    var fresh = await findUserByEmail(pendingUser.email);
+    pendingUser = fresh || pendingUser; pendingUser.verified = true;
+    stopTimer(); await registerLogin(pendingUser.email); showProfile(pendingUser);
+  });
+
+  // ===== Таймер =====
+  function startTimer() {
+    stopTimer(); timerLeft=60; timerSpan.textContent=timerLeft;
+    timerBlock.innerHTML='Отправить код повторно через <span id="timer">'+timerLeft+'</span> сек';
+    timerInterval = setInterval(function(){
+      timerLeft--;
+      if (timerLeft<=0) {
+        stopTimer();
+        timerBlock.innerHTML='<a id="resendLink">Отправить код повторно</a>';
+        var r=$('resendLink'); if (r) r.addEventListener('click', resendCode);
+      } else { var t=$('timer'); if (t) t.textContent = timerLeft; }
+    }, 1000);
+  }
+  function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval=null; } }
+  function resendCode() {
+    currentCode=String(Math.floor(100000+Math.random()*900000));
+    demoCode.textContent=currentCode; verifyError.textContent='';
+    for (var i=0;i<codeInputArr.length;i++) codeInputArr[i].value='';
+    codeInputArr[0].focus(); startTimer();
+  }
+  changeEmail.addEventListener('click', function(){ stopTimer(); showScreen(authCard); setActiveNav(null); errorMsg.textContent=''; setMode(isLogin); });
+
+  // ===== Показ почты/пароля =====
+  var emailShown=false, passShown=false, currentProfileUser=null;
+  async function renderAccountData() {
+    var u = currentProfileUser;
+    if (!u || !u.email) { accountBox.classList.add('hidden'); return; }
+    accountBox.classList.remove('hidden');
+    if (emailShown) { emailValue.textContent=u.email; emailValue.classList.remove('masked'); emailEye.classList.add('shown'); emailEye.textContent='🙈'; }
+    else { emailValue.textContent=maskEmail(u.email); emailValue.classList.add('masked'); emailEye.classList.remove('shown'); emailEye.textContent='👁'; }
+    var fresh = await findUserByEmail(u.email);
+    var realPass = fresh ? (fresh.pass||'') : '';
+    if (passShown) { passValue.textContent=realPass||'—'; passValue.classList.remove('masked'); passEye.classList.add('shown'); passEye.textContent='🙈'; }
+    else { passValue.textContent=maskPassword(realPass); passValue.classList.add('masked'); passEye.classList.remove('shown'); passEye.textContent='👁'; }
+  }
+  emailEye.addEventListener('click', function(){ emailShown=!emailShown; renderAccountData(); });
+  passEye.addEventListener('click', function(){ passShown=!passShown; renderAccountData(); });
+
+  // ===== Профиль =====
+  async function showProfile(user) {
+    if (!user || !user.name) user = { name:'Гость', role:'Гостевой вход', email:null, verified:false };
+    currentUser=user; currentProfileUser=user; emailShown=false; passShown=false;
+    showScreen(profileCard); setActiveNav(null);
+    profileName.textContent=user.name;
+    profileRole.textContent = user.role || (user.email ? 'Пользователь' : 'Гостевой вход');
+    avatar.textContent = (user.name||'?').charAt(0).toUpperCase();
+    if (user.verified) verifiedBadge.classList.remove('hidden'); else verifiedBadge.classList.add('hidden');
+    var admin = isAdminEmail(user.email);
+    if (admin) { adminBadge.classList.remove('hidden'); modBtn.classList.remove('hidden'); }
+    else { adminBadge.classList.add('hidden'); modBtn.classList.add('hidden'); }
+    await renderAccountData();
+    var key = user.email ? user.email : 'guest';
+    var st = await getStatsForKey(key);
+    loginCountEl.textContent = st.count;
+    totalCountEl.textContent = await getTotalCount();
+    if (st.last) {
+      var d=new Date(st.last);
+      lastLoginEl.textContent = d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    } else lastLoginEl.textContent='—';
+    // Сохраняем «текущего» пользователя в настройках (аналог сессии)
+    await saveSettings(Object.assign(await getSettings(), { currentUser: user }));
+  }
+
+  logoutBtn.addEventListener('click', async function(){
+    currentUser=null; currentProfileUser=null;
+    var s = await getSettings(); delete s.currentUser; await saveSettings(s);
+    showScreen(authCard); setActiveNav(null); authForm.reset(); errorMsg.textContent='';
+    stopTimer(); setMode(true); closeModPanel();
+  });
+
+  // ===== Настройки =====
+  function openSettings(){ settingsPanel.classList.add('open'); settingsOverlay.classList.add('open'); settingsBtn.classList.add('active'); }
+  function closeSettings(){ settingsPanel.classList.remove('open'); settingsOverlay.classList.remove('open'); settingsBtn.classList.remove('active'); }
+  settingsBtn.addEventListener('click', function(){ if (settingsPanel.classList.contains('open')) closeSettings(); else openSettings(); });
+  settingsClose.addEventListener('click', closeSettings);
+  settingsOverlay.addEventListener('click', closeSettings);
+  document.addEventListener('keydown', function(e){ if (e.key==='Escape') { closeSettings(); closeModPanel(); } });
+
+  async function applyTheme(theme) {
+    document.body.classList.remove('theme-dark','theme-light','theme-blue');
+    if (theme && theme!=='dark') document.body.classList.add('theme-'+theme);
+    for (var i=0;i<themeOptions.length;i++) {
+      var opt=themeOptions[i], check=opt.querySelector('.theme-check');
+      if (opt.getAttribute('data-theme')===theme) { opt.classList.add('active'); if (check) check.classList.remove('hidden'); }
+      else { opt.classList.remove('active'); if (check) check.classList.add('hidden'); }
+    }
+    await saveSettings(Object.assign(await getSettings(), { theme: theme || 'dark' }));
+  }
+  for (var ti=0;ti<themeOptions.length;ti++) {
+    (function(opt){ opt.addEventListener('click', function(){ applyTheme(opt.getAttribute('data-theme')); }); })(themeOptions[ti]);
+  }
+
+  async function applyCounterVisible(visible) {
+    if (globalCounter) { if (visible) globalCounter.classList.remove('hidden'); else globalCounter.classList.add('hidden'); }
+    if (counterToggle) { if (visible) counterToggle.classList.add('on'); else counterToggle.classList.remove('on'); }
+    await saveSettings(Object.assign(await getSettings(), { counterVisible: visible }));
+  }
+  counterToggle.addEventListener('click', function(){
+    var isOn = counterToggle.classList.contains('on');
+    applyCounterVisible(!isOn);
+  });
+
+  // ===== Модерация =====
+  function openModPanel(){ renderModList(); modPanel.classList.add('open'); modOverlay.classList.add('open'); }
+  function closeModPanel(){ modPanel.classList.remove('open'); modOverlay.classList.remove('open'); }
+  modBtn.addEventListener('click', openModPanel);
+  modClose.addEventListener('click', closeModPanel);
+  modOverlay.addEventListener('click', closeModPanel);
+
+  async function renderModList() {
+    var users = await getUsers();
+    modUserList.innerHTML = '';
+    if (!users.length) {
+      var empty=document.createElement('div'); empty.className='empty-note'; empty.textContent='Зарегистрированных пользователей пока нет.';
+      modUserList.appendChild(empty); return;
+    }
+    for (var i=0;i<users.length;i++) {
+      (function(u){
+        var item=document.createElement('div'); item.className='user-item';
+        var top=document.createElement('div'); top.className='user-top';
+        var nameEl=document.createElement('div'); nameEl.className='user-name'; nameEl.textContent=u.name||'Без имени';
+        top.appendChild(nameEl); item.appendChild(top);
+        var emailEl=document.createElement('div'); emailEl.className='user-email'; emailEl.textContent=u.email||'';
+        item.appendChild(emailEl);
+        var status=document.createElement('div'); status.className='user-status';
+        var isAdmin=isAdminEmail(u.email);
+        if (isAdmin) { var sb=document.createElement('span'); sb.className='status-badge admin'; sb.textContent='Админ'; status.appendChild(sb); }
+        if (u.banned) { var sb2=document.createElement('span'); sb2.className='status-badge banned'; sb2.textContent='Забанен'; status.appendChild(sb2); }
+        if (u.muted) { var sb3=document.createElement('span'); sb3.className='status-badge muted'; sb3.textContent='Мут'; status.appendChild(sb3); }
+        if (!isAdmin && !u.banned && !u.muted) { var sb4=document.createElement('span'); sb4.className='status-badge ok'; sb4.textContent='Активен'; status.appendChild(sb4); }
+        item.appendChild(status);
+        if (!isAdmin) {
+          var actions=document.createElement('div'); actions.className='user-actions';
+          var banBtn=document.createElement('button'); banBtn.type='button'; banBtn.className='mini-btn '+(u.banned?'unban':'ban'); banBtn.textContent=u.banned?'Разбанить':'Забанить';
+          banBtn.addEventListener('click', async function(){ await updateUser(u.email, { banned: !u.banned }); renderModList(); });
+          actions.appendChild(banBtn);
+          var muteBtn=document.createElement('button'); muteBtn.type='button'; muteBtn.className='mini-btn '+(u.muted?'unban':'mute'); muteBtn.textContent=u.muted?'Размутить':'Замутить';
+          muteBtn.addEventListener('click', async function(){ await updateUser(u.email, { muted: !u.muted }); renderModList(); });
+          actions.appendChild(muteBtn);
+          item.appendChild(actions);
+        }
+        modUserList.appendChild(item);
+      })(users[i]);
+    }
+  }
+
+  // ===== Инициализация =====
+  async function init() {
+    await updateGlobalCounter();
+    setMode(true);
+    var s = await getSettings();
+    await applyTheme(s.theme || 'dark');
+    await applyCounterVisible(s.counterVisible !== false);
+    if (s.currentUser && s.currentUser.name) {
+      var cur = s.currentUser;
+      if (cur.email) {
+        var fresh = await findUserByEmail(cur.email);
+        if (fresh) {
+          if (fresh.banned || fresh.muted) { var st=await getSettings(); delete st.currentUser; await saveSettings(st); return; }
+          cur = fresh;
+        }
+      }
+      showProfile(cur);
+    }
+  }
+
+  if (document.readyState==='loading') window.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
