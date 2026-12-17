@@ -20,6 +20,16 @@ contextBridge.exposeInMainWorld('bulkaAPI', {
     download: (id) => ipcRenderer.invoke('files:download', id),
     openFolder: () => ipcRenderer.invoke('files:openFolder')
   },
+  chat: {
+    get: () => ipcRenderer.invoke('chat:get'),
+    save: (m) => ipcRenderer.invoke('chat:save', m),
+    chooseAndSendPhoto: () => ipcRenderer.invoke('chat:chooseAndSendPhoto'),
+    openImage: (fileName) => ipcRenderer.invoke('chat:openImage', fileName)
+  },
+  friends: {
+    get: () => ipcRenderer.invoke('friends:get'),
+    save: (list) => ipcRenderer.invoke('friends:save', list)
+  },
   updates: {
     check: () => ipcRenderer.invoke('updates:check'),
     download: (url) => ipcRenderer.invoke('updates:download', url),
