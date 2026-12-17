@@ -1,0 +1,23 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('bulkaAPI', {
+  users: {
+    get: () => ipcRenderer.invoke('users:get'),
+    save: (u) => ipcRenderer.invoke('users:save', u)
+  },
+  stats: {
+    get: () => ipcRenderer.invoke('stats:get'),
+    save: (s) => ipcRenderer.invoke('stats:save', s)
+  },
+  settings: {
+    get: () => ipcRenderer.invoke('settings:get'),
+    save: (s) => ipcRenderer.invoke('settings:save', s)
+  },
+  files: {
+    list: () => ipcRenderer.invoke('files:list'),
+    chooseAndUpload: () => ipcRenderer.invoke('files:chooseAndUpload'),
+    delete: (id) => ipcRenderer.invoke('files:delete', id),
+    download: (id) => ipcRenderer.invoke('files:download', id),
+    openFolder: () => ipcRenderer.invoke('files:openFolder')
+  }
+});
