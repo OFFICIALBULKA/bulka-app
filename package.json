@@ -4,6 +4,10 @@
   "description": "BULKA Desktop",
   "author": "BULKA",
   "main": "main.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OFFICIALBULKA/bulka-app.git"
+  },
   "scripts": {
     "start": "electron .",
     "build": "electron-builder --win"
@@ -11,8 +15,17 @@
   "build": {
     "appId": "com.bulka.app",
     "productName": "BULKA",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "OFFICIALBULKA",
+        "repo": "bulka-app"
+      }
+    ],
     "files": ["main.js", "preload.js", "renderer/**/*"],
-    "win": { "target": "nsis" },
+    "win": {
+      "target": "nsis"
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
