@@ -268,32 +268,95 @@
   .friend-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
   .friend-actions .mini-btn { flex: none; min-width: 64px; }
 
-  /* Панель эмодзи */
   .emoji-panel { display: flex; flex-wrap: wrap; gap: 6px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-top: 10px; max-height: 150px; overflow-y: auto; }
   .emoji-panel.hidden { display: none !important; }
   .emoji-btn-item { background: transparent; border: none; font-size: 20px; cursor: pointer; padding: 4px 6px; border-radius: 6px; transition: background 0.15s; }
   .emoji-btn-item:hover { background: var(--tab-bg); }
   .emoji-lock-note { width: 100%; font-size: 11px; color: var(--text-dim); text-align: center; padding: 4px; }
 
-  /* ===== ГОЛОС ===== */
-  .voice-card { max-width: 900px; padding: 34px; }
+  /* ===== ГОЛОС (Discord-стиль) ===== */
+  .voice-card { max-width: 940px; padding: 34px; }
   .voice-card h2 { text-align: left; font-size: 28px; margin-bottom: 6px; }
   .voice-card .home-sub { font-size: 13px; color: var(--text-dim); margin-bottom: 22px; }
-  .voice-layout { display: grid; grid-template-columns: 320px 1fr; gap: 20px; min-height: 480px; }
-  .voice-side { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-  .voice-main { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; }
-  .voice-room { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card-bg); border: 1px solid var(--border); cursor: pointer; }
-  .voice-room.active { border-color: var(--accent); }
-  .voice-room-name { font-size: 13px; font-weight: 700; color: var(--text-strong); }
-  .voice-room-sub { font-size: 11px; color: var(--text-muted); }
-  .voice-participants { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-  .voice-user { display: flex; align-items: center; gap: 8px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 6px 12px; font-size: 12px; color: var(--text-strong); }
-  .voice-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
-  .voice-controls { display: flex; gap: 10px; margin-top: 16px; }
-  .voice-controls button { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid var(--btn-ghost-border); background: transparent; color: var(--text-strong); font-weight: 600; cursor: pointer; font-size: 13px; }
-  .voice-controls button.primary { background: var(--btn-primary-bg); color: var(--btn-primary-text); border: none; }
-  .voice-controls button.danger { border-color: #6b1a1a; color: #ff6b6b; }
-  .voice-live-banner { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 20px; background: #0d2818; border: 1px solid var(--accent-border); color: var(--accent); font-size: 11px; font-weight: 700; margin-bottom: 10px; }
+
+  .voice-layout { display: grid; grid-template-columns: 300px 1fr; gap: 20px; min-height: 470px; }
+  .voice-side { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .voice-main { background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; }
+
+  .voice-room-card { background: #14181d; border: 1px solid #212832; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+  body.theme-light .voice-room-card { background: #f3f4f6; border-color: #d1d5db; }
+  .voice-room-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .voice-room-speaker { width: 26px; height: 26px; border-radius: 7px; background: rgba(74,222,128,0.15); color: #4ade80; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+  .voice-room-title { font-size: 16px; font-weight: 800; color: var(--text-strong); flex: 1; word-break: break-word; }
+  .voice-room-clock { font-size: 13px; font-weight: 700; color: #4ade80; font-family: 'Consolas', 'Courier New', monospace; }
+  .voice-room-status { font-size: 12px; color: var(--text-muted); padding-left: 36px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+
+  .voice-user-row { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 9px; transition: background 0.15s; }
+  .voice-user-row:hover { background: rgba(255,255,255,0.03); }
+  body.theme-light .voice-user-row:hover { background: rgba(0,0,0,0.03); }
+  .voice-avatar { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg, #ff5f6d, #ffc371); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; font-size: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.15); }
+  .voice-user-name { flex: 1; font-size: 14px; font-weight: 600; color: #cbd5e1; word-break: break-word; }
+  body.theme-light .voice-user-name { color: #374151; }
+  .voice-live-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.6px; background: #e11d48; color: #fff; padding: 3px 9px; border-radius: 20px; margin-right: 8px; white-space: nowrap; }
+  .voice-user-icons { display: flex; align-items: center; gap: 6px; color: #6b7280; font-size: 15px; }
+  .voice-user-icons .off { color: #dc2626; }
+
+  .voice-room-item { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 10px; background: var(--card-bg); border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s; }
+  .voice-room-item:hover { border-color: var(--text-muted); }
+  .voice-room-item.active { border-color: var(--accent); }
+  .voice-room-item .vr-name { font-size: 13px; font-weight: 700; color: var(--text-strong); }
+  .voice-room-item .vr-sub { font-size: 11px; color: var(--text-muted); }
+
+  /* ===== Панель кнопок звонка (как в Discord) ===== */
+  .call-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    background: #121417; border: 1px solid #1e232b; border-radius: 18px;
+    padding: 12px 16px; margin-top: 16px;
+  }
+  body.theme-light .call-bar { background: #f1f3f6; border-color: #d6dae0; }
+
+  .call-group {
+    display: flex; align-items: center; gap: 6px;
+    background: #1a1e24; border: 1px solid #252b33; border-radius: 16px;
+    padding: 6px 8px;
+  }
+  body.theme-light .call-group { background: #e5e8ed; border-color: #ccd1d8; }
+
+  .call-btn {
+    position: relative; width: 46px; height: 42px; border-radius: 12px;
+    border: none; background: transparent; color: #d1d5db;
+    font-size: 19px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background 0.18s, color 0.18s, transform 0.08s;
+  }
+  .call-btn:hover { background: #242a33; color: #fff; }
+  body.theme-light .call-btn { color: #4b5563; }
+  body.theme-light .call-btn:hover { background: #d5dae1; color: #111; }
+  .call-btn:active { transform: scale(0.94); }
+  .call-btn.off { color: #ef4444; }
+  .call-btn.off:hover { background: rgba(239,68,68,0.12); color: #f87171; }
+  .call-btn.active-effect { background: #262c36; color: #fff; }
+  .call-btn .caret { position: absolute; right: 4px; bottom: 4px; font-size: 9px; opacity: 0.65; }
+  .call-btn.wide { width: 78px; }
+
+  .call-leave-wrap {
+    display: flex; align-items: center; gap: 6px;
+    background: #b91c1c; border-radius: 16px; padding: 4px;
+    box-shadow: 0 4px 18px rgba(185, 28, 28, 0.35);
+  }
+  .call-leave-main {
+    width: 64px; height: 46px; border-radius: 13px; border: none;
+    background: #ef4444; color: #fff; font-size: 20px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.18s, transform 0.08s;
+  }
+  .call-leave-main:hover { background: #dc2626; }
+  .call-leave-main:active { transform: scale(0.95); }
+  .call-leave-caret {
+    width: 28px; height: 46px; border-radius: 12px; border: none;
+    background: transparent; color: #fff; font-size: 12px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .call-leave-caret:hover { background: rgba(255,255,255,0.14); }
 
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--card-bg); border: 1px solid var(--accent-border); color: var(--text-strong); padding: 12px 22px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 2000; opacity: 0; transition: all 0.3s; box-shadow: 0 10px 30px var(--shadow); }
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
@@ -337,7 +400,6 @@
       radial-gradient(ellipse 60% 45% at 80% 10%, rgba(255, 220, 140, 0.45), transparent 60%),
       linear-gradient(180deg, #fff5f5 0%, #eef4ff 60%, #ffeef2 100%);
   }
-  /* Гирлянда вверху */
   body.premium-bg::after {
     content: '';
     position: fixed; top: 0; left: 0; right: 0; height: 4px;
@@ -621,6 +683,7 @@
   <div class="card voice-card hidden" id="voiceCard">
     <h2>Голос</h2>
     <p class="home-sub">Голосовые комнаты в стиле Discord. Премиум может создавать до 3 комнат.</p>
+
     <div class="voice-layout">
       <div class="voice-side">
         <div class="social-title">Создать комнату</div>
@@ -631,14 +694,40 @@
         <div class="social-title" style="margin-top:8px;">Комнаты</div>
         <div class="social-list" id="voiceRoomsList"></div>
       </div>
+
       <div class="voice-main">
-        <div class="voice-live-banner hidden" id="voiceLiveBanner">🎙 В эфире</div>
-        <div class="social-title" id="voiceCurrentTitle">Выберите комнату</div>
-        <div class="voice-participants" id="voiceParticipants"></div>
-        <div class="voice-controls">
-          <button type="button" class="primary" id="voiceJoinBtn">Войти в комнату</button>
-          <button type="button" id="voiceMuteBtn">🎤 Микрофон: вкл</button>
-          <button type="button" class="danger" id="voiceLeaveBtn">Покинуть</button>
+        <div class="voice-room-card" id="voiceRoomCard">
+          <div class="voice-room-head">
+            <div class="voice-room-speaker">🔊</div>
+            <div class="voice-room-title" id="voiceCurrentTitle">Выберите комнату</div>
+            <div class="voice-room-clock" id="voiceRoomClock">00:00</div>
+          </div>
+          <div class="voice-room-status" id="voiceRoomStatus">Выберите комнату слева или создайте свою</div>
+          <div id="voiceParticipants"></div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" style="width:auto;padding:10px 18px;margin:0;" id="voiceJoinBtn">Войти в комнату</button>
+        </div>
+
+        <!-- Панель звонка в стиле Discord -->
+        <div class="call-bar" id="callBar">
+          <div class="call-group">
+            <button type="button" class="call-btn" id="voiceMuteBtn" title="Микрофон">🎤<span class="caret">▾</span></button>
+            <button type="button" class="call-btn off" id="voiceCamBtn" title="Камера">📹</button>
+          </div>
+
+          <div class="call-group">
+            <button type="button" class="call-btn wide" id="voiceScreenBtn" title="Демонстрация экрана">🖥</button>
+            <button type="button" class="call-btn" id="voiceActivityBtn" title="Активности">🎮</button>
+            <button type="button" class="call-btn active-effect" id="voiceEffectBtn" title="Эффекты">🎉</button>
+            <button type="button" class="call-btn" id="voiceMoreBtn" title="Ещё">⋯</button>
+          </div>
+
+          <div class="call-leave-wrap">
+            <button type="button" class="call-leave-main" id="voiceLeaveBtn" title="Покинуть комнату">📞</button>
+            <button type="button" class="call-leave-caret" id="voiceLeaveCaret" title="Меню">▾</button>
+          </div>
         </div>
       </div>
     </div>
@@ -727,19 +816,17 @@
   var chatEmojiBtn=$('chatEmojiBtn'), chatEmojiPanel=$('chatEmojiPanel');
 
   var voiceRoomInput=$('voiceRoomInput'), createVoiceRoomBtn=$('createVoiceRoomBtn'), voiceRoomsList=$('voiceRoomsList');
-  var voiceLiveBanner=$('voiceLiveBanner'), voiceCurrentTitle=$('voiceCurrentTitle'), voiceParticipants=$('voiceParticipants');
+  var voiceCurrentTitle=$('voiceCurrentTitle'), voiceParticipants=$('voiceParticipants');
   var voiceJoinBtn=$('voiceJoinBtn'), voiceMuteBtn=$('voiceMuteBtn'), voiceLeaveBtn=$('voiceLeaveBtn');
 
   var isLogin=true, pendingUser=null, currentCode='', timerInterval=null, timerLeft=60, currentUser=null;
   var latestDownloadUrl=null, latestReleaseUrl=null;
   var _settingsCache = {};
   var chatTarget = 'global';
-  var chatMode = 'global';
 
-  // Таймер сессии и общего времени
   var sessionSeconds = 0;
   var sessionTimer = null;
-  var voiceState = { currentRoom: null, muted: false };
+  var voiceState = { currentRoom: null, muted: false, deafened: false };
 
   // ===== API =====
   async function getUsers() { return await window.bulkaAPI.users.get(); }
@@ -1158,7 +1245,6 @@
     updatePremiumVisuals(user);
     updateHeaderBalance();
 
-    // Премиум-блок: если уже премиум — показываем статус
     if (prem) {
       premiumDesc.textContent = 'У вас активен PREMIUM: новогодний фон, гирлянды, смайлики и приоритет в чате.';
       buyPremiumBtn.classList.add('hidden');
@@ -1617,7 +1703,41 @@
     openChatWith('global');
   });
 
-  // ===== ГОЛОС =====
+  // ===== ГОЛОС (Discord-стиль) =====
+  var voiceRoomClockEl = $('voiceRoomClock');
+  var voiceRoomStatusEl = $('voiceRoomStatus');
+  var voiceCamBtn = $('voiceCamBtn');
+  var voiceScreenBtn = $('voiceScreenBtn');
+  var voiceActivityBtn = $('voiceActivityBtn');
+  var voiceEffectBtn = $('voiceEffectBtn');
+  var voiceMoreBtn = $('voiceMoreBtn');
+  var voiceLeaveCaret = $('voiceLeaveCaret');
+  var voiceClockInterval = null;
+  var voiceRoomStart = null;
+
+  function fmtClock(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    function pad(n){ return n < 10 ? '0' + n : '' + n; }
+    return pad(m) + ':' + pad(s);
+  }
+  function startVoiceClock() {
+    stopVoiceClock();
+    voiceClockInterval = setInterval(function () {
+      var elapsed = Math.floor((Date.now() - voiceRoomStart) / 1000);
+      if (voiceRoomClockEl) voiceRoomClockEl.textContent = fmtClock(elapsed);
+    }, 1000);
+  }
+  function stopVoiceClock() {
+    if (voiceClockInterval) { clearInterval(voiceClockInterval); voiceClockInterval = null; }
+  }
+  function avatarColorFor(name) {
+    var colors = ['#ff5f6d,#ffc371','#4facfe,#00f2fe','#43e97b,#38f9d7','#fa709a,#fee140','#a18cd1,#fbc2eb','#f093fb,#f5576c','#30cfd0,#330867'];
+    var sum = 0;
+    for (var i = 0; i < (name || '').length; i++) sum += name.charCodeAt(i);
+    return colors[sum % colors.length];
+  }
+
   async function renderVoiceRooms() {
     var rooms = await getVoiceRooms();
     voiceRoomsList.innerHTML = '';
@@ -1627,8 +1747,13 @@
     }
     rooms.forEach(function(r){
       var row = document.createElement('div');
-      row.className = 'voice-room' + (voiceState.currentRoom === r.id ? ' active' : '');
-      row.innerHTML = '<div class="social-avatar">🎙</div><div class="social-user-info"><div class="voice-room-name">' + r.name + '</div><div class="voice-room-sub">' + (r.participants||[]).length + ' участн. • создал ' + (r.ownerName||'—') + '</div></div>';
+      row.className = 'voice-room-item' + (voiceState.currentRoom === r.id ? ' active' : '');
+      row.innerHTML =
+        '<div class="social-avatar" style="background:linear-gradient(135deg,' + avatarColorFor(r.name) + ');color:#fff;border:none;">🔊</div>' +
+        '<div class="social-user-info">' +
+          '<div class="vr-name">' + r.name + '</div>' +
+          '<div class="vr-sub">' + ((r.participants||[]).length) + ' участн. • ' + (r.ownerName || '—') + '</div>' +
+        '</div>';
       row.addEventListener('click', function(){
         voiceState.currentRoom = r.id;
         renderVoiceRooms();
@@ -1638,33 +1763,66 @@
     });
   }
 
-  async function renderVoiceRoomDetails(room) {
+  function renderVoiceRoomDetails(room) {
     if (!room) {
       voiceCurrentTitle.textContent = 'Выберите комнату';
+      voiceRoomStatusEl.textContent = 'Выберите комнату слева или создайте свою';
       voiceParticipants.innerHTML = '';
-      voiceLiveBanner.classList.add('hidden');
+      voiceRoomClockEl.textContent = '00:00';
+      stopVoiceClock();
+      voiceRoomStart = null;
       return;
     }
-    voiceCurrentTitle.textContent = 'Комната: ' + room.name;
+    voiceCurrentTitle.textContent = room.name;
+    voiceRoomStatusEl.textContent = 'Выбрать статус канала ✏️';
     var parts = room.participants || [];
     voiceParticipants.innerHTML = '';
+    var myEmail = currentUser && currentUser.email ? currentUser.email : 'guest';
+
     if (!parts.length) {
       voiceParticipants.innerHTML = '<div class="empty-note" style="padding:10px;">Пока никого нет</div>';
     } else {
       parts.forEach(function(p){
-        var el = document.createElement('div'); el.className='voice-user';
-        el.innerHTML = '<span class="voice-dot"></span>' + (p.name||p.email) + (p.muted ? ' (mute)' : '');
-        voiceParticipants.appendChild(el);
+        var row = document.createElement('div'); row.className = 'voice-user-row';
+        var name = p.name || p.email || '—';
+        var av = document.createElement('div'); av.className = 'voice-avatar';
+        av.style.background = 'linear-gradient(135deg,' + avatarColorFor(name) + ')';
+        av.textContent = name.charAt(0).toUpperCase();
+        row.appendChild(av);
+
+        var nm = document.createElement('div'); nm.className = 'voice-user-name'; nm.textContent = name;
+        row.appendChild(nm);
+
+        if (!p.muted) {
+          var live = document.createElement('span'); live.className = 'voice-live-tag'; live.textContent = 'В ЭФИРЕ';
+          row.appendChild(live);
+        }
+
+        var icons = document.createElement('div'); icons.className = 'voice-user-icons';
+        var mic = document.createElement('span'); mic.textContent = '🎤'; mic.className = p.muted ? 'off' : '';
+        var head = document.createElement('span'); head.textContent = '🎧'; head.className = p.deafened ? 'off' : '';
+        icons.appendChild(mic); icons.appendChild(head);
+        row.appendChild(icons);
+
+        voiceParticipants.appendChild(row);
       });
     }
-    var myEmail = currentUser && currentUser.email ? currentUser.email : 'guest';
+
     var me = parts.find(function(p){ return p.email === myEmail; });
     if (me) {
-      voiceLiveBanner.classList.remove('hidden');
-      voiceMuteBtn.textContent = me.muted ? '🎤 Микрофон: выкл' : '🎤 Микрофон: вкл';
-      voiceState.muted = !!me.muted;
+      voiceMuteBtn.className = 'call-btn' + (me.muted ? ' off' : '');
+      voiceMuteBtn.innerHTML = '🎤<span class="caret">▾</span>';
+      voiceCamBtn.className = 'call-btn' + (me.camera ? '' : ' off');
+      voiceCamBtn.textContent = '📹';
+
+      if (!voiceRoomStart) {
+        voiceRoomStart = Date.now();
+        startVoiceClock();
+      }
     } else {
-      voiceLiveBanner.classList.add('hidden');
+      stopVoiceClock();
+      voiceRoomStart = null;
+      voiceRoomClockEl.textContent = '00:00';
     }
   }
 
@@ -1676,18 +1834,14 @@
     var mine = rooms.filter(function(r){ return r.owner === currentUser.email; });
     var limit = isPremium(currentUser) ? 3 : 1;
     if (mine.length >= limit) { showToast('Лимит комнат: ' + limit + ' (PREMIUM даёт 3)', true); return; }
-    var room = {
-      id: Date.now() + '_' + Math.random().toString(36).slice(2, 8),
-      name: name,
-      owner: currentUser.email,
-      ownerName: currentUser.name || currentUser.email,
-      participants: []
-    };
+    var room = { id: Date.now() + '_' + Math.random().toString(36).slice(2, 8), name: name, owner: currentUser.email, ownerName: currentUser.name || currentUser.email, participants: [] };
     rooms.push(room);
     await saveVoiceRooms(rooms);
     voiceRoomInput.value = '';
     showToast('Комната создана');
+    voiceState.currentRoom = room.id;
     renderVoiceRooms();
+    renderVoiceRoomDetails(room);
   });
 
   voiceJoinBtn.addEventListener('click', async function () {
@@ -1700,7 +1854,7 @@
     var exists = (room.participants||[]).find(function(p){ return p.email === myEmail; });
     if (!exists) {
       room.participants = room.participants || [];
-      room.participants.push({ email: myEmail, name: currentUser.name || myEmail, muted: false });
+      room.participants.push({ email: myEmail, name: currentUser.name || myEmail, muted: false, deafened: false, camera: false });
       await saveVoiceRooms(rooms);
     }
     showToast('Вы вошли в комнату «' + room.name + '»');
@@ -1709,28 +1863,45 @@
   });
 
   voiceMuteBtn.addEventListener('click', async function () {
-    if (!currentUser || !currentUser.email) return;
-    if (!voiceState.currentRoom) return;
+    if (!currentUser || !currentUser.email || !voiceState.currentRoom) return;
     var rooms = await getVoiceRooms();
     var room = rooms.find(function(r){ return r.id === voiceState.currentRoom; });
     if (!room) return;
-    var myEmail = currentUser.email;
-    var p = (room.participants||[]).find(function(x){ return x.email === myEmail; });
+    var p = (room.participants||[]).find(function(x){ return x.email === currentUser.email; });
     if (!p) { showToast('Сначала войдите в комнату', true); return; }
     p.muted = !p.muted;
     await saveVoiceRooms(rooms);
     renderVoiceRoomDetails(room);
   });
 
-  voiceLeaveBtn.addEventListener('click', async function () {
-    if (!currentUser || !currentUser.email) return;
-    if (!voiceState.currentRoom) return;
+  voiceCamBtn.addEventListener('click', async function () {
+    if (!currentUser || !currentUser.email || !voiceState.currentRoom) return;
     var rooms = await getVoiceRooms();
     var room = rooms.find(function(r){ return r.id === voiceState.currentRoom; });
     if (!room) return;
-    var myEmail = currentUser.email;
-    room.participants = (room.participants||[]).filter(function(p){ return p.email !== myEmail; });
+    var p = (room.participants||[]).find(function(x){ return x.email === currentUser.email; });
+    if (!p) { showToast('Сначала войдите в комнату', true); return; }
+    p.camera = !p.camera;
     await saveVoiceRooms(rooms);
+    renderVoiceRoomDetails(room);
+    showToast(p.camera ? 'Камера включена' : 'Камера выключена');
+  });
+
+  voiceScreenBtn.addEventListener('click', function(){ showToast('Демонстрация экрана (демо)'); });
+  voiceActivityBtn.addEventListener('click', function(){ showToast('Активности (демо)'); });
+  voiceEffectBtn.addEventListener('click', function(){ showToast('Эффекты (демо)'); });
+  voiceMoreBtn.addEventListener('click', function(){ showToast('Дополнительные настройки (демо)'); });
+  voiceLeaveCaret.addEventListener('click', function(){ showToast('Меню завершения звонка'); });
+
+  voiceLeaveBtn.addEventListener('click', async function () {
+    if (!currentUser || !currentUser.email || !voiceState.currentRoom) return;
+    var rooms = await getVoiceRooms();
+    var room = rooms.find(function(r){ return r.id === voiceState.currentRoom; });
+    if (!room) return;
+    room.participants = (room.participants||[]).filter(function(p){ return p.email !== currentUser.email; });
+    await saveVoiceRooms(rooms);
+    stopVoiceClock();
+    voiceRoomStart = null;
     showToast('Вы покинули комнату');
     renderVoiceRooms();
     renderVoiceRoomDetails(room);
