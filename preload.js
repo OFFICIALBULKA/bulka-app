@@ -23,6 +23,7 @@ contextBridge.exposeInMainWorld('bulkaAPI', {
   updates: {
     check: () => ipcRenderer.invoke('updates:check'),
     download: (url) => ipcRenderer.invoke('updates:download', url),
-    currentVersion: () => ipcRenderer.invoke('updates:currentVersion')
+    currentVersion: () => ipcRenderer.invoke('updates:currentVersion'),
+    openRelease: (url) => ipcRenderer.invoke('updates:openRelease', url)
   }
 });
